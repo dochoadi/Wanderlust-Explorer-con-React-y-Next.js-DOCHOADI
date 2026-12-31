@@ -197,8 +197,11 @@ Usa la skill frontend-design, respetando AGENTS.md y las Design References del R
 1. Revisa las cinco páginas a 375, 768 y 1280 px. Sin scroll horizontal, sin textos cortados y con botones de al menos 44 px en móvil.
 2. Unifica entre páginas: ancho máximo, espaciados, bordes, tipografía y color de acento.
 3. Accesibilidad: labels en los campos, foco visible con teclado, texto alternativo en las imágenes, contraste suficiente y un solo h1 por página.
-4. Compara el resultado con las Design References del README y dime qué se parece y qué no.
-5. Ejecuta npm run lint y npm run build.
+4. Corrige lo señalado en docs/VERIFICACION.md:
+   - En móvil, las migas de pan del detalle saltan de línea y quedan pegadas a la foto
+   - Sin resultados, conserva el texto exacto "No se encontraron resultados" y añade debajo una sugerencia y un botón para limpiar los filtros
+5. Compara el resultado con las Design References del README y dime qué se parece y qué no.
+6. Ejecuta npm run lint y npm run build.
 
 Si no puedes abrir un navegador, dilo y dame la lista exacta de lo que tengo que mirar yo. No marques como comprobado nada que no hayas visto.
 Actualiza docs/LOG.md.
