@@ -1,6 +1,6 @@
 # Prompts para construir Wanderlust Explorer en Codespaces
 
-Son 9 fases. En cada una copias el prompt en Claude y él hace el resto: ejecuta los comandos, comprueba, enciende la app, hace el commit y lo sube a GitHub. **Tú no escribes nada en la terminal.** Después miras el resultado en el navegador. No pases a la siguiente fase si algo no va bien: usa el prompt "Algo falla" del final.
+Son 10 fases. En cada una copias el prompt en Claude y él hace el resto: ejecuta los comandos, comprueba, enciende la app, hace el commit y lo sube a GitHub. **Tú no escribes nada en la terminal.** Después miras el resultado en el navegador. No pases a la siguiente fase si algo no va bien: usa el prompt "Algo falla" del final.
 
 ## Antes de empezar
 
@@ -244,7 +244,7 @@ Cierra la fase con el commit "docs: auditar criterios de evaluación".
 **Qué pasa aquí:** sale el documento para entender y defender el proyecto.
 
 ```text
-Haz solo la fase 8: resumen del proyecto. El README se hace en la fase 9.
+Haz solo la fase 8: resumen del proyecto. Las fotos y el README se hacen después, en las fases 9 y 10.
 
 1. Crea docs/RESUMEN.md, escrito como si se lo contaras a un amigo que no programa. Basado en el código real, no en lo que se planeó:
    - Qué hace la app, en un párrafo
@@ -264,12 +264,42 @@ Cierra la fase con el commit "docs: añadir resumen final".
 
 ---
 
-## Fase 9 · README de portada y entrega
+## Fase 9 · Fotos reales
+
+**Qué pasa aquí:** hasta ahora las fotos son de relleno y no tienen que ver con el texto. Se cambian por fotos reales de Wikimedia Commons, que son gratuitas a condición de citar al autor. Se guardan en el proyecto para que no dependan de otra web. Es una fase lenta: hay que pedirlas poco a poco.
+
+```text
+Haz solo la fase 9: sustituir las fotos de Picsum por fotos reales de Wikimedia Commons que encajen con cada experiencia.
+
+1. Escribe el script de búsqueda en /tmp, no en el proyecto, y sin instalar dependencias en él. Usa la API de commons.wikimedia.org:
+   - Busca en inglés por lugar y actividad (por ejemplo "Kawarau Bridge bungee"). Si no hay nada bueno, prueba solo la actividad o solo el lugar
+   - Una petición cada 5 segundos como mínimo, sin paralelo. Si responde 429 o "too busy", espera varios minutos y continúa donde lo dejaste. Guarda el progreso para no repetir
+   - User-Agent genérico, sin mi nombre ni mi email
+   - Solo licencias CC0, dominio público, CC BY o CC BY-SA. Fotos horizontales, sin mapas, logos, carteles ni dibujos
+2. Prueba primero con 5 experiencias, enséñame el resultado y espera mi visto bueno antes de seguir con el resto.
+3. Descarga la versión de 960 px en public/images/experiences/ID.jpg. Menos de 20 MB en total.
+4. Abre y mira cada foto, por ejemplo en hojas de contacto de 9 en 9. Cambia las que no encajen, se vean mal o muestren a una persona reconocible en primer plano.
+5. Añade a la interface Experience el campo imageCredit (string: autor y licencia). En experiences.ts actualiza imageUrl ("/images/experiences/ID.jpg") e imageCredit. No toques los demás campos.
+6. En ExperienceDetail muestra debajo de la foto, en pequeño, "Foto: " y el crédito.
+7. Crea docs/CREDITOS.md: tabla con experiencia, título de la foto, autor, licencia y enlace a su página en Commons.
+8. Si alguna experiencia se queda sin foto adecuada, conserva la de Picsum, pon "Imagen de ejemplo (Picsum)" como crédito y dime cuáles son. Si no queda ninguna de Picsum, quita su dominio de next.config.ts.
+9. Actualiza en docs/RESUMEN.md lo que haya cambiado. Ejecuta node scripts/check.mjs, npm run lint y npm run build.
+
+Actualiza docs/LOG.md y explícame qué es una licencia Creative Commons y por qué hay que citar al autor.
+
+Cierra la fase con el commit "feat: usar fotos reales con créditos".
+```
+
+**Compruébalo tú:** recorre `/experiences` y mira si cada foto encaja con su título. Si alguna no te convence, díselo a Claude con el título de la experiencia.
+
+---
+
+## Fase 10 · README de portada y entrega
 
 **Qué pasa aquí:** el README es lo primero que ve tu instructor. Se hace al final porque necesita capturas de la app terminada. GitHub no permite JavaScript en un README, así que lo "interactivo" se consigue con un GIF, secciones que se despliegan, imágenes en las que se puede hacer clic y diagramas.
 
 ```text
-Haz solo la fase 9: un README.md de portada, visual e interactivo dentro de lo que GitHub permite. Describe solo lo que la app hace de verdad: lee el código antes de escribir.
+Haz solo la fase 10: un README.md de portada, visual e interactivo dentro de lo que GitHub permite. Describe solo lo que la app hace de verdad: lee el código antes de escribir.
 
 1. Capturas reales de la app en docs/images/:
    - Instala Playwright, Chromium y ffmpeg fuera del proyecto (en /tmp). No cambies package.json ni package-lock.json
@@ -290,7 +320,7 @@ Haz solo la fase 9: un README.md de portada, visual e interactivo dentro de lo q
    - "Requisitos cumplidos": los 12 criterios de evaluación con enlace a la prueba en docs/LOG.md
    - "Cómo ejecutarlo" en Codespaces y en local
    - "## Design References", conservando el título exacto y su contenido
-   - Enlaces a docs/RESUMEN.md, docs/LOG.md, docs/ERRORES.md y PROMPTS.md
+   - Enlaces a docs/RESUMEN.md, docs/LOG.md, docs/ERRORES.md, docs/CREDITOS.md y PROMPTS.md
 3. Texto alternativo en todas las imágenes. Rutas relativas. Comprueba que cada archivo enlazado existe.
 4. Quita el aviso "en preparación". Ejecuta npm run lint, npm run build y node scripts/check.mjs, y cierra docs/LOG.md.
 

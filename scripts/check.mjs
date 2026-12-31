@@ -15,7 +15,11 @@ for (const e of experiences) {
   assert.match(e.destination, /^[^,]+, [^,]+$/, `destino debe ser "Ciudad, País" en ${e.id}`);
   assert.ok(e.price > 0, `precio no válido en ${e.id}`);
   assert.ok(e.rating >= 0 && e.rating <= 5, `rating no válido en ${e.id}`);
-  assert.ok(e.imageUrl.startsWith("https://"), `imagen no válida en ${e.id}`);
+  if (e.imageUrl.startsWith("/")) {
+    assert.ok(existsSync(new URL(`../public${e.imageUrl}`, import.meta.url)), `no existe la imagen de ${e.id}`);
+  } else {
+    assert.ok(e.imageUrl.startsWith("https://"), `imagen no válida en ${e.id}`);
+  }
 }
 for (const c of CATEGORIES) {
   assert.equal(experiences.filter((e) => e.category === c).length, 20, `debe haber 20 de ${c}`);
