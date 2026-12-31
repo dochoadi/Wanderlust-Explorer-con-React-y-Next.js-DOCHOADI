@@ -1,6 +1,7 @@
 "use client";
 
 import { ButtonLink } from "@/components/ButtonLink";
+import { PageLayout, PageTitle } from "@/components/PageLayout";
 import { useFavorites } from "@/hooks/useFavorites";
 
 // Usuario inventado: la app no tiene registro ni inicio de sesión.
@@ -16,7 +17,7 @@ export default function ProfilePage() {
   const count = favoriteIds.length;
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
+    <PageLayout>
       <div className="flex flex-col gap-6 sm:flex-row sm:gap-8">
         <div
           aria-hidden="true"
@@ -25,9 +26,7 @@ export default function ProfilePage() {
           {user.initials}
         </div>
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-            {user.name}
-          </h1>
+          <PageTitle>{user.name}</PageTitle>
           <p className="mt-1 text-muted">{user.city}</p>
           <p className="mt-4 max-w-prose text-lg leading-relaxed">{user.bio}</p>
 
@@ -38,6 +37,6 @@ export default function ProfilePage() {
           <ButtonLink href="/favorites">Ver favoritos</ButtonLink>
         </div>
       </div>
-    </main>
+    </PageLayout>
   );
 }

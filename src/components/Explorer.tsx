@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import type { MouseEvent } from "react";
+import { primaryButtonClasses } from "@/components/ButtonLink";
 import { ExperienceGrid } from "@/components/ExperienceGrid";
 import { FilterBar } from "@/components/FilterBar";
 import { SearchBar } from "@/components/SearchBar";
@@ -22,8 +24,15 @@ export function Explorer() {
     }
   }
 
+  // Safari no enfoca los botones al pulsarlos. Al hacerlo aquí, el campo pierde
+  // el foco y useSyncedInput puede vaciarlo.
+  function handleClear(event: MouseEvent<HTMLButtonElement>) {
+    event.currentTarget.focus();
+    clearFilters();
+  }
+
   return (
-    <div ref={topRef}>
+    <div ref={topRef} className="mt-3">
       {/* Solo se queda fija si la pantalla es alta: en un móvil en horizontal taparía media */}
       <div className="top-0 z-10 -mx-4 flex flex-col gap-2 border-b border-line bg-background px-4 py-3 sm:-mx-6 sm:px-6 [@media(min-height:540px)]:sticky">
         <SearchBar
@@ -33,7 +42,7 @@ export function Explorer() {
         <FilterBar
           filters={filters}
           onFilterChange={changeFilter}
-          onClear={clearFilters}
+          onClear={handleClear}
         />
       </div>
 
@@ -43,11 +52,27 @@ export function Explorer() {
           : `${results.length} ${results.length === 1 ? "experiencia" : "experiencias"}`}
       </p>
 
-      <ExperienceGrid
-        experiences={results}
-        favoriteIds={favoriteIds}
-        onToggleFavorite={toggleFavorite}
-      />
+      {results.length === 0 ? (
+        <>
+          <p className="mb-6 max-w-prose text-lg leading-relaxed">
+            Prueba con una palabra más corta, otra categoría u otro destino.
+            Las ciudades y los países van en inglés, como Rome o Croatia.
+          </p>
+          <button
+            type="button"
+            onClick={handleClear}
+            className={primaryButtonClasses}
+          >
+            Limpiar filtros
+          </button>
+        </>
+      ) : (
+        <ExperienceGrid
+          experiences={results}
+          favoriteIds={favoriteIds}
+          onToggleFavorite={toggleFavorite}
+        />
+      )}
     </div>
   );
 }

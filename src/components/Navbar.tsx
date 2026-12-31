@@ -30,7 +30,7 @@ export function Navbar() {
         >
           Wanderlust Explorer
         </Link>
-        <ul className="flex gap-5 sm:gap-7">
+        <ul className="flex gap-4 sm:gap-7">
           {links.map(({ href, label }) => {
             const active = isActive(href);
             return (
@@ -38,7 +38,7 @@ export function Navbar() {
                 <Link
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-12 items-center border-b-3 pt-0.5 font-medium ${
+                  className={`flex min-h-12 min-w-11 items-center justify-center border-b-3 pt-0.5 font-medium ${
                     active
                       ? "border-accent text-accent"
                       : "border-transparent text-muted hover:text-foreground"

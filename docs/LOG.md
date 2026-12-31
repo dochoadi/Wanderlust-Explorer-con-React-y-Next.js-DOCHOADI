@@ -11,6 +11,7 @@
 | 2026-12-31 | Arreglo | Sombra suave en la etiqueta de categoría y el corazón | Captura en Chromium: se distinguen sobre una foto de niebla. `npm run lint` y `npm run build` sin errores | `style: mejorar contraste en tarjetas` |
 | 2026-12-31 | 4 · Búsqueda y filtros en la URL | `filterExperiences`, `useFilters`, `useSyncedInput`, `SearchBar`, `FilterBar` y `Explorer` dentro de `<Suspense>`. Revisión con `code-review`: cinco fallos corregidos (E-01 a E-05) | `node scripts/check.mjs` da `OK dataset` y `OK filtros`; `npm run lint`, `npx tsc --noEmit` y `npm run build` sin errores. En Chromium, 11 pruebas con un script temporal: enlace con filtros, filtros solos y combinados, `(` y otros símbolos, `zzzz`, limpiar, navegar y volver, móvil vertical y horizontal, y teclado. En la versión compilada solo aparecen los 404 de las páginas de la fase 5. Pendiente de comprobar a mano: "Limpiar filtros" en un iPhone real | `feat: añadir búsqueda y filtros en la URL` |
 | 2026-12-31 | 5 · Resto de páginas | Portada, detalle, Favoritos, Perfil y página de no encontrado. Piezas comunes nuevas: `FavoriteButton` y `ButtonLink`. Dos errores corregidos (E-06 y E-07) | `npm run lint`, `npm run build` (100 fichas preparadas) y `node scripts/check.mjs` sin errores. En Chromium, en desarrollo y en la versión compilada: marcar 3 corazones, verlos en Favoritos y el 3 en Perfil, quitar uno desde el detalle y ver 2, sin recargar la página; título de la pestaña correcto al entrar y al volver; `/experiences/999` y `/nada` muestran la página en español; sin scroll horizontal y con un solo h1 a 375, 768 y 1280 px. Las 11 pruebas de la fase 4 siguen pasando. `/experiences/999` responde con código 200 y `noindex`, no 404: es lo documentado por Next.js cuando `notFound()` va dentro de `<Suspense>` | `feat: completar páginas` |
+| 2026-12-31 | 6 · Diseño responsivo y accesibilidad | `PageLayout` y `PageTitle` unifican ancho, márgenes y títulos; mismos bordes en campos y categorías; zonas de toque de 44 px; migas de pan en una línea en móvil; sugerencia y botón cuando no hay resultados | En Chromium, con un script temporal, las cinco páginas más la de sin resultados y la de no encontrado a 320, 375, 768 y 1280 px: de 60 avisos a 0. Mide scroll horizontal, textos cortados, tamaño de botones, contraste (mínimo 6,1 sobre fondos lisos), foco con teclado, etiquetas, texto alternativo y un solo h1. Capturas de las cinco páginas revisadas a 375 y 1280 px, y de todas menos Favoritos a 768 px. Las pruebas de las fases 4 y 5 siguen pasando; `npm run lint`, `npm run build` y `node scripts/check.mjs` sin errores. Sin comprobar: un móvil real y un lector de pantalla | `style: mejorar diseño responsivo` |
 
 ## Qué debes hacer (imágenes 1 y 2)
 
@@ -48,7 +49,7 @@ Marca `[x]` solo lo comprobado, y añade al final de la línea cómo se comprob�
 - [x] Al menos un custom hook con la lógica de filtrado — `src/hooks/useFilters.ts`
 
 ### UI y calidad
-- [ ] Responsiva (móvil y escritorio)
+- [x] Responsiva (móvil y escritorio) — medida a 320, 375, 768 y 1280 px en Chromium, sin scroll horizontal ni textos cortados
 - [x] Mensaje "No se encontraron resultados" — buscado "zzzz" en Chromium
 - [x] Navbar en todas las páginas, con enlace activo mediante `usePathname` — está en `src/app/layout.tsx`; visto en las capturas
 - [ ] Sin librerías externas de estado

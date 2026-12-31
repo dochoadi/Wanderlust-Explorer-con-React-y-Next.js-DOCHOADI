@@ -1,5 +1,6 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import { experiences } from "@/data/experiences";
 import { useSyncedInput } from "@/hooks/useSyncedInput";
 import { categoryLabels } from "@/lib/categoryLabels";
@@ -9,7 +10,7 @@ import { CATEGORIES } from "@/types/experience";
 interface FilterBarProps {
   filters: Filters;
   onFilterChange: (name: keyof Filters, value: string) => void;
-  onClear: () => void;
+  onClear: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
 const categoryOptions = [
@@ -52,7 +53,7 @@ export function FilterBar({
               className={`h-11 shrink-0 cursor-pointer rounded-full border px-4 font-medium ${
                 selected
                   ? "border-accent bg-accent text-surface"
-                  : "border-line bg-surface hover:border-accent"
+                  : "border-muted bg-surface hover:border-accent"
               }`}
             >
               {label}
@@ -80,12 +81,7 @@ export function FilterBar({
         </datalist>
         <button
           type="button"
-          onClick={(event) => {
-            // Safari no enfoca los botones al pulsarlos. Así el campo pierde
-            // el foco y useSyncedInput puede vaciarlo.
-            event.currentTarget.focus();
-            onClear();
-          }}
+          onClick={onClear}
           className="h-11 shrink-0 cursor-pointer rounded-full px-2 font-medium text-accent underline underline-offset-4"
         >
           Limpiar filtros

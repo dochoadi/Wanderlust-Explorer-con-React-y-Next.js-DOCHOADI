@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
 import { FavoriteButton } from "@/components/FavoriteButton";
+import { PageLayout, PageTitle } from "@/components/PageLayout";
 import { useFavorites } from "@/hooks/useFavorites";
 import { categoryLabels } from "@/lib/categoryLabels";
 import type { Experience } from "@/types/experience";
@@ -16,6 +17,14 @@ const breadcrumbs = [
   { href: "/", label: "Inicio" },
   { href: "/experiences", label: "Explorar" },
 ];
+
+function BreadcrumbSeparator() {
+  return (
+    <span aria-hidden="true" className="text-muted">
+      /
+    </span>
+  );
+}
 
 export function ExperienceDetail({ experience }: ExperienceDetailProps) {
   const { favoriteIds, toggleFavorite } = useFavorites();
@@ -42,23 +51,26 @@ export function ExperienceDetail({ experience }: ExperienceDetailProps) {
   }, [experience.title]);
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 pt-3 pb-12 sm:px-6">
-      <nav aria-label="Migas de pan">
-        <ol className="flex flex-wrap items-center gap-x-2 text-sm">
+    <PageLayout>
+      <nav aria-label="Migas de pan" className="-mt-4">
+        <ol className="flex items-center gap-x-2">
           {breadcrumbs.map(({ href, label }) => (
             <li key={href} className="flex items-center gap-2">
+              {href !== "/" && <BreadcrumbSeparator />}
               <Link
                 href={href}
-                className="flex min-h-11 items-center text-accent underline underline-offset-4"
+                className="flex min-h-11 min-w-11 items-center text-accent underline underline-offset-4"
               >
                 {label}
               </Link>
-              <span aria-hidden="true" className="text-muted">
-                /
-              </span>
             </li>
           ))}
-          <li aria-current="page" className="text-muted">
+          {/* En móvil no cabe en la línea, y el título grande está justo debajo */}
+          <li
+            aria-current="page"
+            className="hidden items-center gap-2 text-muted sm:flex"
+          >
+            <BreadcrumbSeparator />
             {experience.title}
           </li>
         </ol>
@@ -83,9 +95,7 @@ export function ExperienceDetail({ experience }: ExperienceDetailProps) {
 
         <div className="lg:col-span-2 lg:self-center">
           <p className="text-muted">{experience.destination}</p>
-          <h1 className="mt-1 text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl">
-            {experience.title}
-          </h1>
+          <PageTitle>{experience.title}</PageTitle>
           <p className="mt-4 max-w-prose text-lg leading-relaxed">
             {experience.description}
           </p>
@@ -104,6 +114,6 @@ export function ExperienceDetail({ experience }: ExperienceDetailProps) {
           </dl>
         </div>
       </article>
-    </main>
+    </PageLayout>
   );
 }

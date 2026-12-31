@@ -1,16 +1,15 @@
 import { Suspense } from "react";
 import { Explorer } from "@/components/Explorer";
+import { PageLayout, PageTitle } from "@/components/PageLayout";
 
 export default function ExperiencesPage() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
-      <h1 className="mb-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-        Explora experiencias
-      </h1>
+    <PageLayout>
+      <PageTitle>Explora experiencias</PageTitle>
       {/* Explorer lee la URL, que no se conoce al compilar */}
-      <Suspense fallback={<p>Cargando experiencias…</p>}>
+      <Suspense fallback={<p className="mt-6">Cargando experiencias…</p>}>
         <Explorer />
       </Suspense>
-    </main>
+    </PageLayout>
   );
 }
