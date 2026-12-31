@@ -1,0 +1,273 @@
+# Prompts para construir Wanderlust Explorer en Codespaces
+
+Son 8 fases. En cada una: copias el prompt, dejas trabajar al asistente, compruebas tú el resultado y guardas en GitHub. No pases a la siguiente si la comprobación falla.
+
+## Antes de empezar
+
+1. En el repositorio: **Code → Codespaces → Create codespace on main**.
+2. Espera a que termine de prepararse.
+3. Abre Claude con su icono en la barra lateral (la extensión ya viene instalada) e inicia sesión la primera vez.
+4. Pega el prompt de la fase 1.
+
+Claude lee solo las reglas del proyecto (`CLAUDE.md` apunta a `AGENTS.md`), por eso los prompts son cortos. Te pedirá permiso para ejecutar comandos: lee qué hace cada uno antes de aceptar.
+
+**Para ver la app:** ejecuta `npm run dev` en la terminal y abre el puerto 3000 desde la pestaña **Ports**. Para pararla, `Ctrl + C`.
+
+**Para guardar al final de cada fase**, cambiando el mensaje por el que indica la fase:
+
+```bash
+git add -A && git commit -m "MENSAJE" && git push
+```
+
+---
+
+## Fase 1 · Crear el proyecto
+
+**Qué pasa aquí:** se monta el esqueleto de Next.js. Se genera en una carpeta temporal porque el instalador no acepta carpetas con archivos, y este repositorio ya los tiene.
+
+```text
+Lee AGENTS.md, docs/LOG.md y docs/ERRORES.md. Haz solo la fase 1: crear el proyecto Next.js en la raíz de este repositorio, sin perder los archivos que ya existen.
+
+1. Ejecuta, desde la raíz del repositorio:
+   npx --yes create-next-app@latest /tmp/nextjs-wanderlust-explorer --typescript --tailwind --eslint --app --src-dir --import-alias "@/*" --disable-git --skip-install --yes
+   cat /tmp/nextjs-wanderlust-explorer/AGENTS.md >> AGENTS.md
+   rm -f /tmp/nextjs-wanderlust-explorer/{README.md,AGENTS.md,CLAUDE.md}
+   cp -R /tmp/nextjs-wanderlust-explorer/. .
+   rm -f src/app/.gitkeep
+   npm install
+2. En next.config.ts conserva lo que haya y añade:
+   - allowedDevOrigins: ["*.app.github.dev"]
+   - images.remotePatterns para https y el dominio picsum.photos
+3. En src/app/layout.tsx pon lang="es", el título "Wanderlust Explorer" y una descripción en español.
+4. Comprueba que README.md, PROMPTS.md, docs/ y scripts/ siguen intactos (git status).
+5. Ejecuta npm run lint y npm run build.
+
+Actualiza docs/LOG.md y explícame para qué sirve cada carpeta creada, en una frase cada una.
+```
+
+**Compruébalo tú:** `npm run dev` muestra la página de inicio de Next.js en el puerto 3000.
+**Commit:** `chore: crear proyecto Next.js`
+
+---
+
+## Fase 2 · Datos, tipos y referencias de diseño
+
+**Qué pasa aquí:** se crea el "catálogo" de 100 experiencias y la ficha que dice qué datos tiene cada una. Si a una le falta el precio, TypeScript avisa.
+
+**Antes de lanzarlo**, dedica diez minutos a mirar estas webs y apunta qué te gusta de cada una. Si prefieres otras, cámbialas en el prompt:
+[Airbnb Experiences](https://www.airbnb.com/experiences) · [GetYourGuide](https://www.getyourguide.com) · [Viator](https://www.viator.com)
+
+```text
+Haz solo la fase 2: tipos, dataset y referencias de diseño.
+
+1. src/types/experience.ts:
+   - CATEGORIES, constante "as const" con Adventure, Culture, Food, Wellness, Nature
+   - tipo Category derivado de CATEGORIES
+   - interface Experience con id (string), title, description, category, destination, price (number), rating (number) e imageUrl
+2. src/data/experiences.ts: array experiences: Experience[] con exactamente 100 objetos escritos uno a uno, sin bucles que generen textos.
+   - ids del "1" al "100"; 20 experiencias por categoría
+   - títulos y descripciones en español, únicos y creíbles; descripciones de 2-3 frases
+   - destination con formato "Ciudad, País", con el país en inglés (por ejemplo "Dubrovnik, Croatia"); al menos 25 países
+   - al menos una de Adventure en Croatia con la palabra "vela" en el título
+   - rating entre 3.8 y 5; precios variados en euros
+   - imageUrl: https://picsum.photos/seed/wanderlust-ID/800/600, cambiando ID por su id
+   - importa el tipo con "import type"
+3. En README.md, completa "## Design References" con estas tres webs, su enlace y qué idea tomamos de cada una:
+   - Airbnb Experiences (https://www.airbnb.com/experiences): ESCRIBE AQUÍ LO QUE TE GUSTÓ
+   - GetYourGuide (https://www.getyourguide.com): ESCRIBE AQUÍ LO QUE TE GUSTÓ
+   - Viator (https://www.viator.com): ESCRIBE AQUÍ LO QUE TE GUSTÓ
+4. Borra los .gitkeep de las carpetas que ya tengan archivos.
+5. Ejecuta node scripts/check.mjs y npx tsc --noEmit.
+
+Actualiza docs/LOG.md y explícame qué es una interface con un ejemplo de la vida real.
+```
+
+**Compruébalo tú:** `node scripts/check.mjs` responde `OK dataset`. El aviso `MODULE_TYPELESS_PACKAGE_JSON` es normal, ignóralo.
+**Commit:** `feat: añadir dataset, tipos y referencias`
+
+---
+
+## Fase 3 · Navbar, tarjetas y favoritos
+
+**Qué pasa aquí:** se crean las piezas que se repiten en toda la app y la "memoria" de favoritos. Esa memoria está en un solo sitio, por encima de todas las páginas, para que no se borre al navegar.
+
+```text
+Haz solo la fase 3: piezas compartidas y estado de favoritos.
+
+1. src/hooks/useFavorites.tsx: FavoritesProvider con un único useState<string[]> de IDs, y el hook useFavorites que devuelve { favoriteIds, toggleFavorite }. Sigue la decisión 6 de AGENTS.md.
+2. src/components/Navbar.tsx: enlaces a Inicio, Explorar, Favoritos y Perfil con <Link>. Marca el activo con usePathname y aria-current="page". "Explorar" también queda activo dentro de /experiences/[id]; "Inicio" solo en "/".
+3. src/components/ExperienceCard.tsx: recibe experience, isFavorite y onToggleFavorite como props. Muestra imagen (next/image), categoría, título, destino, precio y rating.
+   - El corazón es un <button> con aria-pressed y aria-label; relleno si es favorito y solo contorno si no
+   - El botón no va dentro del enlace: pulsar el corazón no debe abrir el detalle
+4. src/components/ExperienceGrid.tsx: cuadrícula que recibe experiences, favoriteIds y onToggleFavorite, y pinta las tarjetas. 1 columna en móvil, 2 en tablet, 3-4 en escritorio.
+5. Monta FavoritesProvider y Navbar en src/app/layout.tsx.
+6. Define en globals.css una paleta coherente con las Design References: fondo claro, un color de acento y texto con buen contraste. Quita el modo oscuro automático de la plantilla.
+7. src/app/experiences/page.tsx, versión provisional: las 100 tarjetas, sin filtros, para poder probar.
+8. Ejecuta npm run lint y npm run build.
+
+Actualiza docs/LOG.md y explícame el camino de un clic en el corazón: qué función se llama, qué estado cambia y qué se vuelve a pintar.
+```
+
+**Compruébalo tú:** en `/experiences` hay 100 tarjetas y el corazón se rellena y se vacía.
+**Commit:** `feat: añadir navbar, tarjetas y favoritos`
+
+---
+
+## Fase 4 · Búsqueda y filtros en la URL
+
+**Qué pasa aquí:** es la fase más importante para la nota. Lo que escribes se guarda en la dirección web, así que puedes copiar el enlace y otra persona verá los mismos resultados.
+
+```text
+Haz solo la fase 4: búsqueda y filtros con la URL como fuente de verdad. Sigue las decisiones 1 a 5 de AGENTS.md.
+
+1. src/lib/filterExperiences.ts: función pura filterExperiences(list, { search, category, destination }).
+   - Título: escapa los caracteres especiales y usa new RegExp(escaped, "i").test(experience.title)
+   - Categoría: igualdad sin distinguir mayúsculas
+   - Destino: contiene el texto, sin distinguir mayúsculas
+   - Un filtro vacío no filtra. Los tres se combinan con "y"
+   - Usa solo "import type", para que scripts/check.mjs pueda ejecutarla
+2. src/hooks/useFilters.ts: lee useSearchParams y usePathname y devuelve { filters, results, setFilter, clearFilters }.
+   - setFilter parte de window.location.search, cambia un solo parámetro, lo borra si queda vacío y usa window.history.replaceState con el pathname
+3. src/components/SearchBar.tsx: recibe value y onChange. Input no controlado con defaultValue y ref.
+   - useEffect con dependencia [value]: si el input no tiene el foco, copia value en el input. Así se actualiza con "Limpiar filtros" sin perder letras mientras escribes
+4. src/components/FilterBar.tsx: botones para "Todas" y las cinco categorías (con aria-pressed y etiqueta en español; en la URL va el valor en inglés y minúsculas), un campo de destino con <input list> y <datalist> con ciudades y países, y "Limpiar filtros".
+   - El campo de destino sincroniza su valor igual que SearchBar. Reutiliza, no dupliques el código
+5. src/components/Explorer.tsx: une todo, muestra el número de resultados y, si no hay ninguno, el texto exacto "No se encontraron resultados".
+6. src/app/experiences/page.tsx: Explorer dentro de <Suspense>.
+7. Ejecuta node scripts/check.mjs, npm run lint y npm run build.
+
+Actualiza docs/LOG.md y explícame qué ocurre, paso a paso, desde que escribo una letra hasta que cambian las tarjetas.
+```
+
+**Compruébalo tú:**
+- Añade `?search=vela&category=adventure&destination=Croatia` a `/experiences`: los campos salen rellenos y ya filtrados.
+- Prueba cada filtro solo y luego combinado. Mira cómo cambia la URL.
+- Escribe `(`: no debe romperse nada.
+- Escribe `zzzz`: sale "No se encontraron resultados".
+
+**Commit:** `feat: añadir búsqueda y filtros en la URL`
+
+---
+
+## Fase 5 · Resto de páginas
+
+**Qué pasa aquí:** se completan las cinco páginas reutilizando lo que ya existe.
+
+```text
+Haz solo la fase 5: Home, Detalle, Favoritos y Perfil. Reutiliza los componentes existentes.
+
+1. src/app/page.tsx: hero con título, una frase, y un <Link> con aspecto de botón a /experiences.
+2. src/app/experiences/[id]/page.tsx: componente de servidor con generateStaticParams y await params. Busca la experiencia por id; si no existe, notFound(). Pásala como prop a ExperienceDetail.
+3. src/components/ExperienceDetail.tsx: componente de cliente con toda la información, el corazón y un enlace para volver a /experiences.
+   - useEffect con dependencia [experience.title] que cambia document.title y, al salir, restaura el anterior
+4. Si el corazón se repite entre la tarjeta y el detalle, extrae FavoriteButton.
+5. src/app/favorites/page.tsx: solo las experiencias favoritas, con ExperienceGrid. Si no hay, un mensaje y un enlace a /experiences.
+6. src/app/profile/page.tsx: usuario inventado (nombre, avatar con iniciales, ciudad, bio) y el número de favoritos guardados.
+7. src/app/not-found.tsx: mensaje en español y enlace al explorador.
+8. Ejecuta npm run lint y npm run build.
+
+Actualiza docs/LOG.md y explícame por qué unas páginas son de servidor y otras de cliente.
+```
+
+**Compruébalo tú:** marca 3 favoritos, entra en Favoritos (salen 3) y en Perfil (pone 3). Navega con los enlaces, sin recargar: si recargas se borran, y es lo esperado. Prueba también `/experiences/999`.
+**Commit:** `feat: completar páginas`
+
+---
+
+## Fase 6 · Diseño responsivo y accesibilidad
+
+**Qué pasa aquí:** se pule el aspecto y se comprueba que funciona bien en el móvil.
+
+```text
+Haz solo la fase 6: revisión visual. No añadas funciones ni dependencias.
+
+1. Revisa las cinco páginas a 375, 768 y 1280 px. Sin scroll horizontal, sin textos cortados y con botones de al menos 44 px en móvil.
+2. Unifica entre páginas: ancho máximo, espaciados, bordes, tipografía y color de acento.
+3. Accesibilidad: labels en los campos, foco visible con teclado, texto alternativo en las imágenes, contraste suficiente y un solo h1 por página.
+4. Compara el resultado con las Design References del README y dime qué se parece y qué no.
+5. Ejecuta npm run lint y npm run build.
+
+Si no puedes abrir un navegador, dilo y dame la lista exacta de lo que tengo que mirar yo. No marques como comprobado nada que no hayas visto.
+Actualiza docs/LOG.md.
+```
+
+**Compruébalo tú:** abre la app en una pestaña, pulsa `F12`, activa la vista de móvil y recorre las cinco páginas.
+**Commit:** `style: mejorar diseño responsivo`
+
+---
+
+## Fase 7 · Auditoría contra la evaluación
+
+**Qué pasa aquí:** el asistente hace de profesor. Lánzalo en una **conversación nueva**, para que revise el código sin dar por bueno lo que hizo antes.
+
+```text
+Actúa como evaluador exigente. No has escrito este código. Lee AGENTS.md, docs/LOG.md y todo src/.
+
+1. Ejecuta y muéstrame el resultado de: node scripts/check.mjs, npm run lint, npx tsc --noEmit y npm run build.
+2. Rellena en docs/LOG.md la tabla "Qué se evalúa" y las casillas de "Qué debes hacer". Cada una con una prueba concreta: archivo y línea, comando o pasos. Si no puedes comprobar algo, escribe "pendiente de comprobar a mano" y no lo marques.
+3. Busca además:
+   - useEffect con dependencias que falten o que puedan crear bucles
+   - <a href> internos, any, tipos duplicados o código sin usar
+   - dependencias o usos de localStorage no permitidos
+4. Dame la lista de fallos, de más a menos grave. Espera mi visto bueno antes de cambiar nada.
+```
+
+Cuando hayas leído la lista:
+
+```text
+Arregla los fallos de la lista. Anota cada uno en docs/ERRORES.md con la plantilla, repite las comprobaciones y actualiza la tabla de docs/LOG.md.
+```
+
+**Compruébalo tú:** los 12 criterios están en ✅. Los que quedaron "a mano" los has mirado tú.
+**Commit:** `docs: auditar criterios de evaluación`
+
+---
+
+## Fase 8 · Resumen en lenguaje coloquial y entrega
+
+**Qué pasa aquí:** sale el documento para entender y defender el proyecto.
+
+```text
+Haz solo la fase 8: documentación final.
+
+1. Crea docs/RESUMEN.md, escrito como si se lo contaras a un amigo que no programa. Basado en el código real, no en lo que se planeó:
+   - Qué hace la app, en un párrafo
+   - Un recorrido por cada página
+   - Las piezas clave con una comparación cotidiana: componente, props, useState, useEffect, custom hook, query params, regex, Context
+   - Qué pasa por dentro al buscar "vela" y al pulsar un corazón
+   - Qué problemas hubo y cómo se resolvieron (de docs/ERRORES.md)
+   - Qué no hace la app y por qué
+   - 10 preguntas que podría hacerme el instructor, con respuestas cortas y el archivo donde se ve
+2. Actualiza README.md: quita el aviso de "en preparación", añade funciones, cómo ejecutarlo en Codespaces, estructura de carpetas y enlace al resumen. Conserva "## Design References".
+3. Borra los .gitkeep que queden.
+4. Ejecuta npm run build y node scripts/check.mjs por última vez y cierra docs/LOG.md.
+```
+
+**Compruébalo tú:** lee `docs/RESUMEN.md` e intenta responder las 10 preguntas sin mirar.
+**Commit:** `docs: añadir resumen final`
+
+**Entrega:** comparte la URL del repositorio con tu instructor. Si despliegas en Vercel, pon la URL en la descripción del repositorio (es un plus, no un requisito).
+
+---
+
+## Prompts de apoyo
+
+**Algo falla:**
+
+```text
+Tengo este error en la fase NÚMERO: PEGA AQUÍ EL MENSAJE COMPLETO
+Lo que hice justo antes: DESCRÍBELO
+Mira primero docs/ERRORES.md. Explícame la causa en sencillo, arréglala en su origen y anótala en docs/ERRORES.md. Después comprueba que el error ya no sale.
+```
+
+**No entiendo algo:**
+
+```text
+Explícame el archivo RUTA como si llevara dos semanas programando. Qué hace, quién lo usa y qué pasaría si lo borro. No cambies nada. Al final hazme 2 preguntas para ver si lo he entendido.
+```
+
+**Vuelvo otro día:**
+
+```text
+Lee AGENTS.md, docs/LOG.md, docs/ERRORES.md y el historial de git. Dime en qué fase estamos, qué funciona y cuál es el siguiente paso. No cambies nada.
+```
