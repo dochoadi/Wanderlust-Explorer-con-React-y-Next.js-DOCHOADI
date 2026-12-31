@@ -9,7 +9,26 @@ Proyecto educativo. Quien lo entrega tiene que poder explicarlo, así que prima 
 - Al terminar: ejecuta las comprobaciones de la fase, añade una entrada en `docs/LOG.md` y explica el resultado en lenguaje coloquial.
 - Si aparece un error, busca la causa, arréglalo y anótalo en `docs/ERRORES.md`.
 - En `docs/LOG.md`, marca una casilla solo si la has comprobado, y escribe cómo.
-- No hagas commit ni push hasta que se te pida.
+- **Ejecuta tú todos los comandos.** La persona no usa la terminal: no le pidas que escriba nada en ella. Si algo solo puede hacerlo ella (iniciar sesión, mirar la pantalla), dile dónde hacer clic.
+
+## Cierre de fase
+
+Cuando el prompt diga "Cierra la fase", haz esto en orden y sin que te lo pidan:
+
+1. Ejecuta las comprobaciones de la fase. Si alguna falla, arréglala y repite.
+2. Actualiza `docs/LOG.md` (y `docs/ERRORES.md` si hubo errores).
+3. Si `http://localhost:3000` no responde y ya existe `package.json`, arranca `npm run dev` en segundo plano y déjalo encendido. Si ya responde, no arranques otro.
+4. Revisa `git status`: no subas `.env`, `node_modules` ni `.next`.
+5. `git add -A`, commit con el mensaje indicado y `git push` a la rama actual. Nunca `--force`. Si el push falla, explica por qué; no lo des por hecho.
+6. Termina con: qué se hizo en lenguaje coloquial, resultado de las comprobaciones, si el push llegó a GitHub y qué tiene que mirar la persona en el navegador.
+
+Con alguna comprobación en rojo, no hagas commit: explica qué falla.
+
+## Skills
+
+- `frontend-design` (incluida en `.claude/skills/`): fases 3, 5 y 6. Estas reglas y las Design References mandan sobre ella.
+- `code-review`: fases 4 y 7. `simplify`: fase 7. Vienen con Claude Code.
+- Si una skill no está disponible, dilo, haz esa revisión a mano y continúa.
 
 ## Stack
 

@@ -1,6 +1,6 @@
 # Prompts para construir Wanderlust Explorer en Codespaces
 
-Son 8 fases. En cada una: copias el prompt, dejas trabajar al asistente, compruebas tú el resultado y guardas en GitHub. No pases a la siguiente si la comprobación falla.
+Son 8 fases. En cada una copias el prompt en Claude y él hace el resto: ejecuta los comandos, comprueba, enciende la app, hace el commit y lo sube a GitHub. **Tú no escribes nada en la terminal.** Después miras el resultado en el navegador. No pases a la siguiente fase si algo no va bien: usa el prompt "Algo falla" del final.
 
 ## Antes de empezar
 
@@ -9,15 +9,21 @@ Son 8 fases. En cada una: copias el prompt, dejas trabajar al asistente, comprue
 3. Abre Claude con su icono en la barra lateral (la extensión ya viene instalada) e inicia sesión la primera vez.
 4. Pega el prompt de la fase 1.
 
-Claude lee solo las reglas del proyecto (`CLAUDE.md` apunta a `AGENTS.md`), por eso los prompts son cortos. Te pedirá permiso para ejecutar comandos: lee qué hace cada uno antes de aceptar.
+Claude lee solo las reglas del proyecto (`CLAUDE.md` apunta a `AGENTS.md`), por eso los prompts son cortos.
 
-**Para ver la app:** ejecuta `npm run dev` en la terminal y abre el puerto 3000 desde la pestaña **Ports**. Para pararla, `Ctrl + C`.
+**Permisos:** Claude te pedirá permiso antes de ejecutar comandos. Lee qué hace y acéptalo con un clic.
 
-**Para guardar al final de cada fase**, cambiando el mensaje por el que indica la fase:
+**Para ver la app:** a partir de la fase 1 se enciende sola. Pestaña **Ports** → puerto 3000 → icono del globo.
 
-```bash
-git add -A && git commit -m "MENSAJE" && git push
-```
+## Skills que se usan
+
+| Skill | Fases | Para qué | Instalación |
+| --- | --- | --- | --- |
+| `frontend-design` | 3, 5 y 6 | Diseño con personalidad, que no parezca plantilla | Ninguna: está en `.claude/skills/` |
+| `code-review` | 4 y 7 | Buscar errores en el código | Ninguna: viene con Claude Code |
+| `simplify` | 7 | Quitar código repetido o innecesario | Ninguna: viene con Claude Code |
+
+No tienes que llamarlas: cada prompt ya las pide.
 
 ---
 
@@ -43,10 +49,11 @@ Lee AGENTS.md, docs/LOG.md y docs/ERRORES.md. Haz solo la fase 1: crear el proye
 5. Ejecuta npm run lint y npm run build.
 
 Actualiza docs/LOG.md y explícame para qué sirve cada carpeta creada, en una frase cada una.
+
+Cierra la fase con el commit "chore: crear proyecto Next.js".
 ```
 
-**Compruébalo tú:** `npm run dev` muestra la página de inicio de Next.js en el puerto 3000.
-**Commit:** `chore: crear proyecto Next.js`
+**Compruébalo tú:** al abrir el puerto 3000 ves la página de inicio de Next.js.
 
 ---
 
@@ -54,7 +61,7 @@ Actualiza docs/LOG.md y explícame para qué sirve cada carpeta creada, en una f
 
 **Qué pasa aquí:** se crea el "catálogo" de 100 experiencias y la ficha que dice qué datos tiene cada una. Si a una le falta el precio, TypeScript avisa.
 
-**Antes de lanzarlo**, dedica diez minutos a mirar estas webs y apunta qué te gusta de cada una. Si prefieres otras, cámbialas en el prompt:
+**Antes de lanzarlo**, dedica diez minutos a mirar estas webs y fíjate en qué te gusta. Claude te lo preguntará con opciones para elegir:
 [Airbnb Experiences](https://www.airbnb.com/experiences) · [GetYourGuide](https://www.getyourguide.com) · [Viator](https://www.viator.com)
 
 ```text
@@ -72,18 +79,20 @@ Haz solo la fase 2: tipos, dataset y referencias de diseño.
    - rating entre 3.8 y 5; precios variados en euros
    - imageUrl: https://picsum.photos/seed/wanderlust-ID/800/600, cambiando ID por su id
    - importa el tipo con "import type"
-3. En README.md, completa "## Design References" con estas tres webs, su enlace y qué idea tomamos de cada una:
-   - Airbnb Experiences (https://www.airbnb.com/experiences): ESCRIBE AQUÍ LO QUE TE GUSTÓ
-   - GetYourGuide (https://www.getyourguide.com): ESCRIBE AQUÍ LO QUE TE GUSTÓ
-   - Viator (https://www.viator.com): ESCRIBE AQUÍ LO QUE TE GUSTÓ
+3. Referencias de diseño. Pregúntame, con opciones para elegir, qué me gusta de cada una de estas webs (o si quiero cambiar alguna). Espera mi respuesta y no la inventes:
+   - Airbnb Experiences (https://www.airbnb.com/experiences)
+   - GetYourGuide (https://www.getyourguide.com)
+   - Viator (https://www.viator.com)
+   Con mis respuestas, completa "## Design References" en README.md: enlace e idea que tomamos de cada una.
 4. Borra los .gitkeep de las carpetas que ya tengan archivos.
 5. Ejecuta node scripts/check.mjs y npx tsc --noEmit.
 
 Actualiza docs/LOG.md y explícame qué es una interface con un ejemplo de la vida real.
+
+Cierra la fase con el commit "feat: añadir dataset, tipos y referencias".
 ```
 
-**Compruébalo tú:** `node scripts/check.mjs` responde `OK dataset`. El aviso `MODULE_TYPELESS_PACKAGE_JSON` es normal, ignóralo.
-**Commit:** `feat: añadir dataset, tipos y referencias`
+**Compruébalo tú:** Claude te enseña el resultado `OK dataset`. El aviso `MODULE_TYPELESS_PACKAGE_JSON` es normal.
 
 ---
 
@@ -93,6 +102,7 @@ Actualiza docs/LOG.md y explícame qué es una interface con un ejemplo de la vi
 
 ```text
 Haz solo la fase 3: piezas compartidas y estado de favoritos.
+Usa la skill frontend-design, respetando AGENTS.md y las Design References del README.
 
 1. src/hooks/useFavorites.tsx: FavoritesProvider con un único useState<string[]> de IDs, y el hook useFavorites que devuelve { favoriteIds, toggleFavorite }. Sigue la decisión 6 de AGENTS.md.
 2. src/components/Navbar.tsx: enlaces a Inicio, Explorar, Favoritos y Perfil con <Link>. Marca el activo con usePathname y aria-current="page". "Explorar" también queda activo dentro de /experiences/[id]; "Inicio" solo en "/".
@@ -106,10 +116,11 @@ Haz solo la fase 3: piezas compartidas y estado de favoritos.
 8. Ejecuta npm run lint y npm run build.
 
 Actualiza docs/LOG.md y explícame el camino de un clic en el corazón: qué función se llama, qué estado cambia y qué se vuelve a pintar.
+
+Cierra la fase con el commit "feat: añadir navbar, tarjetas y favoritos".
 ```
 
 **Compruébalo tú:** en `/experiences` hay 100 tarjetas y el corazón se rellena y se vacía.
-**Commit:** `feat: añadir navbar, tarjetas y favoritos`
 
 ---
 
@@ -135,8 +146,11 @@ Haz solo la fase 4: búsqueda y filtros con la URL como fuente de verdad. Sigue 
 5. src/components/Explorer.tsx: une todo, muestra el número de resultados y, si no hay ninguno, el texto exacto "No se encontraron resultados".
 6. src/app/experiences/page.tsx: Explorer dentro de <Suspense>.
 7. Ejecuta node scripts/check.mjs, npm run lint y npm run build.
+8. Usa la skill code-review sobre los cambios de esta fase, corrige los errores reales que encuentre y repite el punto 7.
 
 Actualiza docs/LOG.md y explícame qué ocurre, paso a paso, desde que escribo una letra hasta que cambian las tarjetas.
+
+Cierra la fase con el commit "feat: añadir búsqueda y filtros en la URL".
 ```
 
 **Compruébalo tú:**
@@ -144,8 +158,6 @@ Actualiza docs/LOG.md y explícame qué ocurre, paso a paso, desde que escribo u
 - Prueba cada filtro solo y luego combinado. Mira cómo cambia la URL.
 - Escribe `(`: no debe romperse nada.
 - Escribe `zzzz`: sale "No se encontraron resultados".
-
-**Commit:** `feat: añadir búsqueda y filtros en la URL`
 
 ---
 
@@ -155,6 +167,7 @@ Actualiza docs/LOG.md y explícame qué ocurre, paso a paso, desde que escribo u
 
 ```text
 Haz solo la fase 5: Home, Detalle, Favoritos y Perfil. Reutiliza los componentes existentes.
+Usa la skill frontend-design, respetando AGENTS.md y las Design References del README.
 
 1. src/app/page.tsx: hero con título, una frase, y un <Link> con aspecto de botón a /experiences.
 2. src/app/experiences/[id]/page.tsx: componente de servidor con generateStaticParams y await params. Busca la experiencia por id; si no existe, notFound(). Pásala como prop a ExperienceDetail.
@@ -167,10 +180,11 @@ Haz solo la fase 5: Home, Detalle, Favoritos y Perfil. Reutiliza los componentes
 8. Ejecuta npm run lint y npm run build.
 
 Actualiza docs/LOG.md y explícame por qué unas páginas son de servidor y otras de cliente.
+
+Cierra la fase con el commit "feat: completar páginas".
 ```
 
 **Compruébalo tú:** marca 3 favoritos, entra en Favoritos (salen 3) y en Perfil (pone 3). Navega con los enlaces, sin recargar: si recargas se borran, y es lo esperado. Prueba también `/experiences/999`.
-**Commit:** `feat: completar páginas`
 
 ---
 
@@ -180,6 +194,7 @@ Actualiza docs/LOG.md y explícame por qué unas páginas son de servidor y otra
 
 ```text
 Haz solo la fase 6: revisión visual. No añadas funciones ni dependencias.
+Usa la skill frontend-design, respetando AGENTS.md y las Design References del README.
 
 1. Revisa las cinco páginas a 375, 768 y 1280 px. Sin scroll horizontal, sin textos cortados y con botones de al menos 44 px en móvil.
 2. Unifica entre páginas: ancho máximo, espaciados, bordes, tipografía y color de acento.
@@ -189,10 +204,11 @@ Haz solo la fase 6: revisión visual. No añadas funciones ni dependencias.
 
 Si no puedes abrir un navegador, dilo y dame la lista exacta de lo que tengo que mirar yo. No marques como comprobado nada que no hayas visto.
 Actualiza docs/LOG.md.
+
+Cierra la fase con el commit "style: mejorar diseño responsivo".
 ```
 
 **Compruébalo tú:** abre la app en una pestaña, pulsa `F12`, activa la vista de móvil y recorre las cinco páginas.
-**Commit:** `style: mejorar diseño responsivo`
 
 ---
 
@@ -209,17 +225,19 @@ Actúa como evaluador exigente. No has escrito este código. Lee AGENTS.md, docs
    - useEffect con dependencias que falten o que puedan crear bucles
    - <a href> internos, any, tipos duplicados o código sin usar
    - dependencias o usos de localStorage no permitidos
-4. Dame la lista de fallos, de más a menos grave. Espera mi visto bueno antes de cambiar nada.
+4. Usa la skill code-review sobre todo src/ y suma lo que encuentre.
+5. Dame la lista de fallos, de más a menos grave, en lenguaje sencillo. Espera mi visto bueno antes de cambiar nada.
 ```
 
 Cuando hayas leído la lista:
 
 ```text
-Arregla los fallos de la lista. Anota cada uno en docs/ERRORES.md con la plantilla, repite las comprobaciones y actualiza la tabla de docs/LOG.md.
+Arregla los fallos de la lista. Anota cada uno en docs/ERRORES.md con la plantilla, y después usa la skill simplify sobre src/ sin cambiar el comportamiento. Repite las cuatro comprobaciones de la auditoría y actualiza la tabla de docs/LOG.md.
+
+Cierra la fase con el commit "docs: auditar criterios de evaluación".
 ```
 
 **Compruébalo tú:** los 12 criterios están en ✅. Los que quedaron "a mano" los has mirado tú.
-**Commit:** `docs: auditar criterios de evaluación`
 
 ---
 
@@ -241,10 +259,11 @@ Haz solo la fase 8: documentación final.
 2. Actualiza README.md: quita el aviso de "en preparación", añade funciones, cómo ejecutarlo en Codespaces, estructura de carpetas y enlace al resumen. Conserva "## Design References".
 3. Borra los .gitkeep que queden.
 4. Ejecuta npm run build y node scripts/check.mjs por última vez y cierra docs/LOG.md.
+
+Cierra la fase con el commit "docs: añadir resumen final".
 ```
 
 **Compruébalo tú:** lee `docs/RESUMEN.md` e intenta responder las 10 preguntas sin mirar.
-**Commit:** `docs: añadir resumen final`
 
 **Entrega:** comparte la URL del repositorio con tu instructor. Si despliegas en Vercel, pon la URL en la descripción del repositorio (es un plus, no un requisito).
 
@@ -257,7 +276,7 @@ Haz solo la fase 8: documentación final.
 ```text
 Tengo este error en la fase NÚMERO: PEGA AQUÍ EL MENSAJE COMPLETO
 Lo que hice justo antes: DESCRÍBELO
-Mira primero docs/ERRORES.md. Explícame la causa en sencillo, arréglala en su origen y anótala en docs/ERRORES.md. Después comprueba que el error ya no sale.
+Mira primero docs/ERRORES.md. Explícame la causa en sencillo, arréglala en su origen y anótala en docs/ERRORES.md. Comprueba que el error ya no sale y cierra la fase con un commit que empiece por "fix:".
 ```
 
 **No entiendo algo:**

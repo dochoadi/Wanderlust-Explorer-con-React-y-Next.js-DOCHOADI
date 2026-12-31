@@ -6,6 +6,7 @@
     "3000": { "label": "Wanderlust (Next.js)", "onAutoForward": "openPreview" }
   },
   "postCreateCommand": "if [ -f package.json ]; then npm install; fi",
+  "postAttachCommand": "if [ -f package.json ]; then npm run dev; fi",
   "customizations": {
     "vscode": {
       "extensions": [
