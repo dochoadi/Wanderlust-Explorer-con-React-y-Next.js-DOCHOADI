@@ -4,6 +4,7 @@ import type { MouseEvent } from "react";
 import { experiences } from "@/data/experiences";
 import { useSyncedInput } from "@/hooks/useSyncedInput";
 import { categoryLabels } from "@/lib/categoryLabels";
+import { MAX_FILTER_LENGTH } from "@/lib/filterExperiences";
 import type { Filters } from "@/lib/filterExperiences";
 import { CATEGORIES } from "@/types/experience";
 
@@ -66,6 +67,7 @@ export function FilterBar({
         <input
           ref={destinationRef}
           list="destinations"
+          maxLength={MAX_FILTER_LENGTH}
           defaultValue={filters.destination}
           onChange={(event) =>
             onFilterChange("destination", event.target.value)

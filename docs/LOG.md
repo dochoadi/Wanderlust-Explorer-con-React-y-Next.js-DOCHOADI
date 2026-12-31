@@ -12,6 +12,7 @@
 | 2026-12-31 | 4 · Búsqueda y filtros en la URL | `filterExperiences`, `useFilters`, `useSyncedInput`, `SearchBar`, `FilterBar` y `Explorer` dentro de `<Suspense>`. Revisión con `code-review`: cinco fallos corregidos (E-01 a E-05) | `node scripts/check.mjs` da `OK dataset` y `OK filtros`; `npm run lint`, `npx tsc --noEmit` y `npm run build` sin errores. En Chromium, 11 pruebas con un script temporal: enlace con filtros, filtros solos y combinados, `(` y otros símbolos, `zzzz`, limpiar, navegar y volver, móvil vertical y horizontal, y teclado. En la versión compilada solo aparecen los 404 de las páginas de la fase 5. Pendiente de comprobar a mano: "Limpiar filtros" en un iPhone real | `feat: añadir búsqueda y filtros en la URL` |
 | 2026-12-31 | 5 · Resto de páginas | Portada, detalle, Favoritos, Perfil y página de no encontrado. Piezas comunes nuevas: `FavoriteButton` y `ButtonLink`. Dos errores corregidos (E-06 y E-07) | `npm run lint`, `npm run build` (100 fichas preparadas) y `node scripts/check.mjs` sin errores. En Chromium, en desarrollo y en la versión compilada: marcar 3 corazones, verlos en Favoritos y el 3 en Perfil, quitar uno desde el detalle y ver 2, sin recargar la página; título de la pestaña correcto al entrar y al volver; `/experiences/999` y `/nada` muestran la página en español; sin scroll horizontal y con un solo h1 a 375, 768 y 1280 px. Las 11 pruebas de la fase 4 siguen pasando. `/experiences/999` responde con código 200 y `noindex`, no 404: es lo documentado por Next.js cuando `notFound()` va dentro de `<Suspense>` | `feat: completar páginas` |
 | 2026-12-31 | 6 · Diseño responsivo y accesibilidad | `PageLayout` y `PageTitle` unifican ancho, márgenes y títulos; mismos bordes en campos y categorías; zonas de toque de 44 px; migas de pan en una línea en móvil; sugerencia y botón cuando no hay resultados | En Chromium, con un script temporal, las cinco páginas más la de sin resultados y la de no encontrado a 320, 375, 768 y 1280 px: de 60 avisos a 0. Mide scroll horizontal, textos cortados, tamaño de botones, contraste (mínimo 6,1 sobre fondos lisos), foco con teclado, etiquetas, texto alternativo y un solo h1. Capturas de las cinco páginas revisadas a 375 y 1280 px, y de todas menos Favoritos a 768 px. Las pruebas de las fases 4 y 5 siguen pasando; `npm run lint`, `npm run build` y `node scripts/check.mjs` sin errores. Sin comprobar: un móvil real y un lector de pantalla | `style: mejorar diseño responsivo` |
+| 2026-12-31 | 7 · Auditoría | Los 12 criterios revisados con prueba. Siete fallos corregidos (E-08 a E-14) y dos anotados como límites conocidos. Con `simplify`: `readFilter` en `useFilters`, y fotos del tamaño justo en la portada y las tarjetas | `node scripts/check.mjs` (con los casos "travesia" y "Medellin"), `npm run lint`, `npx tsc --noEmit` y `npm run build` sin errores. En Chromium, sobre la versión compilada: las pruebas de las fases 4, 5 y 6 y las de cada arreglo. En móvil la portada descarga 1 foto en lugar de 3. Pendiente de comprobar a mano: móvil real, Safari y lector de pantalla | `docs: auditar criterios de evaluación` |
 
 ## Qué debes hacer (imágenes 1 y 2)
 
@@ -40,19 +41,19 @@ Marca `[x]` solo lo comprobado, y añade al final de la línea cómo se comprob�
 
 ### Favoritos
 - [x] Corazón (toggle) en cada tarjeta — 100 tarjetas con `ExperienceCard`; probado marcar y desmarcar en Chromium
-- [x] IDs favoritos en un `useState` compartido, pasados como props — `src/hooks/useFavorites.tsx` → `src/app/experiences/page.tsx` → `ExperienceGrid` → `ExperienceCard`
+- [x] IDs favoritos en un `useState` compartido, pasados como props — `src/hooks/useFavorites.tsx:14` → `src/components/Explorer.tsx` → `ExperienceGrid` → `ExperienceCard`
 - [x] El corazón muestra si es favorito o no — relleno o contorno, y `aria-pressed` cambia; visto en captura
 
 ### Componentes y hooks
 - [x] `ExperienceCard`, `SearchBar`, `FilterBar` y `Navbar` — los cuatro están en `src/components/` y se usan
-- [x] `useEffect` en al menos un componente — en `src/hooks/useSyncedInput.ts`, que usan `SearchBar` y `FilterBar`
+- [x] `useEffect` en al menos un componente — `src/components/ExperienceDetail.tsx:34`, y también en `src/hooks/useSyncedInput.ts:10`, que usan `SearchBar` y `FilterBar`
 - [x] Al menos un custom hook con la lógica de filtrado — `src/hooks/useFilters.ts`
 
 ### UI y calidad
 - [x] Responsiva (móvil y escritorio) — medida a 320, 375, 768 y 1280 px en Chromium, sin scroll horizontal ni textos cortados
 - [x] Mensaje "No se encontraron resultados" — buscado "zzzz" en Chromium
 - [x] Navbar en todas las páginas, con enlace activo mediante `usePathname` — está en `src/app/layout.tsx`; visto en las capturas
-- [ ] Sin librerías externas de estado
+- [x] Sin librerías externas de estado — `package.json:11`: solo `next`, `react` y `react-dom`; `grep` no encuentra Redux, Zustand ni `localStorage`
 
 ## Qué se evalúa (imagen 3)
 
@@ -60,18 +61,18 @@ Se rellena en la fase 7. Estado: ✅ cumple, ❌ no cumple.
 
 | # | Criterio | Estado | Prueba | Archivo |
 | --- | --- | --- | --- | --- |
-| 1 | 5 páginas o más, sin recargas completas entre rutas | | | |
-| 2 | La búsqueda filtra por título con regex | | | |
-| 3 | Categoría y destino funcionan solos y combinados con la búsqueda | | | |
-| 4 | Filtros y búsqueda se reflejan en la URL | | | |
-| 5 | Con query params, inputs prerrellenados y resultados ya filtrados | | | |
-| 6 | `useEffect` con dependencias correctas, sin bucles | | | |
-| 7 | `useState` gestiona favoritos y se pasa como props | | | |
-| 8 | Un custom hook con lógica significativa | | | |
-| 9 | Componentes divididos de forma lógica | | | |
-| 10 | Tipos e interfaces consistentes | | | |
-| 11 | Responsiva y coherente entre páginas | | | |
-| 12 | Referencias de diseño en el README | | | |
+| 1 | 5 páginas o más, sin recargas completas entre rutas | ✅ | Portada, Explorar, Detalle, Favoritos, Perfil y no encontrado. Recorrido en Chromium por las cinco primeras: 1 sola carga de documento. Sin `<a href>` internos (`grep`) | `src/app/`, `src/components/Navbar.tsx:13` |
+| 2 | La búsqueda filtra por título con regex | ✅ | `new RegExp(..., "i")` con caracteres escapados. `check.mjs`: "VELA" encuentra "vela" y `(` no rompe nada. Ignora las tildes: "travesia" encuentra "Travesía" | `src/lib/filterExperiences.ts:36` y `:58` |
+| 3 | Categoría y destino funcionan solos y combinados con la búsqueda | ✅ | 8 combinaciones en Chromium, comparadas título a título con un cálculo aparte | `src/lib/filterExperiences.ts:32` |
+| 4 | Filtros y búsqueda se reflejan en la URL | ✅ | Escribir "taller", pulsar Cultura y escribir "Peru" deja `?search=taller&category=culture&destination=Peru` | `src/hooks/useFilters.ts:9` y `:34` |
+| 5 | Con query params, inputs prerrellenados y resultados ya filtrados | ✅ | Las mismas 8 combinaciones abiertas por URL: campos rellenos y tarjetas correctas | `src/components/SearchBar.tsx:32`, `src/components/FilterBar.tsx:71` |
+| 6 | `useEffect` con dependencias correctas, sin bucles | ✅ | Dos efectos, con `[value]` y `[experience.title]`; `npm run lint` no avisa. Contadas las escrituras en Chromium: no aumentan con la página quieta | `src/hooks/useSyncedInput.ts:10`, `src/components/ExperienceDetail.tsx:34` |
+| 7 | `useState` gestiona favoritos y se pasa como props | ✅ | Marcados 3, salen 3; al quitar uno, 2. Un único `useState`, y la tarjeta los recibe como props | `src/hooks/useFavorites.tsx:14`, `src/components/ExperienceGrid.tsx:21` |
+| 8 | Un custom hook con lógica significativa | ✅ | `useFilters` lee la URL, filtra y escribe en ella. Además, `useFavorites` y `useSyncedInput` | `src/hooks/useFilters.ts:8` |
+| 9 | Componentes divididos de forma lógica | ✅ | 10 archivos en `src/components/`, leídos uno a uno; tarjeta, cuadrícula y corazón se reutilizan en varias páginas | `src/components/` |
+| 10 | Tipos e interfaces consistentes | ✅ | `npx tsc --noEmit` sin errores; `grep` no encuentra `any`; `Experience` se define una sola vez | `src/types/experience.ts:12` |
+| 11 | Responsiva y coherente entre páginas | ✅ | Medidas a 320, 375, 768 y 1280 px en Chromium: 0 avisos. Pendiente de comprobar a mano: un móvil real | `src/components/PageLayout.tsx:4` |
+| 12 | Referencias de diseño en el README | ✅ | Airbnb Experiences, GetYourGuide y Viator, con enlace, lo mejor y cómo se aplica | `README.md:18` |
 
 ## Entrega
 

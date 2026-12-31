@@ -2,17 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { categoryLabels } from "@/lib/categoryLabels";
+import { formatRating } from "@/lib/formatRating";
 import type { Experience } from "@/types/experience";
 
 interface ExperienceCardProps {
   experience: Experience;
   isFavorite: boolean;
+  eagerImage: boolean;
   onToggleFavorite: (id: string) => void;
 }
 
 export function ExperienceCard({
   experience,
   isFavorite,
+  eagerImage,
   onToggleFavorite,
 }: ExperienceCardProps) {
   const { id, title, category, destination, price, rating, imageUrl } =
@@ -30,7 +33,8 @@ export function ExperienceCard({
             src={imageUrl}
             alt={`Foto de ${title}`}
             fill
-            sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            loading={eagerImage ? "eager" : "lazy"}
+            sizes="(min-width: 1280px) 290px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover"
           />
           <span className="absolute top-3 left-3 rounded-full bg-surface px-3 py-1 text-sm font-medium shadow-badge">
@@ -46,7 +50,7 @@ export function ExperienceCard({
           <span>
             <span aria-hidden="true">★ </span>
             <span className="sr-only">Valoración: </span>
-            {rating.toFixed(1).replace(".", ",")}
+            {formatRating(rating)}
           </span>
           <span className="text-lg font-bold">{price} €</span>
         </div>

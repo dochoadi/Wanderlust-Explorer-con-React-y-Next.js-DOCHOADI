@@ -19,7 +19,7 @@ Plantilla para cada error (el asistente la rellena; tú revisas que la entiendes
 ### E-02 · El campo podía conservar el texto tras limpiar · 2026-12-31 · fase 4
 - **Qué vi:** detectado al revisar el código: en Safari, "Limpiar filtros" podía vaciar la URL pero no el campo.
 - **Por qué pasaba:** el campo no se toca mientras tiene el foco, y Safari no se lo quita al pulsar un botón.
-- **Cómo se arregló:** el botón toma el foco al pulsarlo (`src/components/FilterBar.tsx`).
+- **Cómo se arregló:** el botón toma el foco al pulsarlo (`handleClear` en `src/components/Explorer.tsx`; hasta la fase 6 estaba en `FilterBar.tsx`).
 - **Cómo sé que está arreglado:** simulado en Chromium un clic que no quita el foco: el campo se vacía. Falta probarlo en un iPhone real.
 
 ### E-03 · Al filtrar desde abajo se veía el final de la lista · 2026-12-31 · fase 4
@@ -51,6 +51,57 @@ Plantilla para cada error (el asistente la rellena; tú revisas que la entiendes
 - **Por qué pasaba:** en desarrollo, Next.js repone su título un instante después de nuestro `useEffect`.
 - **Cómo se arregló:** el `useEffect` vigila ese cambio con un `MutationObserver` y vuelve a poner el título; al salir deja de vigilar (`src/components/ExperienceDetail.tsx`). Antes probé `generateMetadata`, pero en la versión compilada dejaba el título viejo al volver.
 - **Cómo sé que está arreglado:** 47 visitas en Chromium, con red rápida y lenta y en las dos versiones: título correcto al entrar y al volver.
+
+### E-08 · Un texto larguísimo rompía la página · 2026-12-31 · fase 7
+- **Qué vi:** al pegar 50.000 letras en el buscador salía una pantalla de error en inglés, y recargar no lo arreglaba.
+- **Por qué pasaba:** el navegador no admite una regex tan grande, y el texto seguía en la URL.
+- **Cómo se arregló:** `useFilters` recorta la búsqueda y el destino a 100 caracteres al leerlos de la URL, así que vale para el campo y para un enlace. Los campos llevan además `maxLength` (`src/hooks/useFilters.ts`).
+- **Cómo sé que está arreglado:** en Chromium, un enlace con 12.000 letras, 50.000 pegadas en cada campo y una URL de 50.000 letras con la página abierta muestran "No se encontraron resultados". Un enlace directo de 50.000 letras no llega a la app: el servidor lo rechaza con un código 431.
+
+### E-09 · Sin tildes no se encontraba nada · 2026-12-31 · fase 7
+- **Qué vi:** "travesia" daba 0 resultados y "travesía", 1. Igual con "Medellin" y "Tromso".
+- **Por qué pasaba:** para el ordenador, "i" e "í" son letras distintas.
+- **Cómo se arregló:** `removeAccents` quita las tildes del texto buscado y del título antes de `new RegExp(término, "i").test(título)`, y hace lo mismo con el destino (`src/lib/filterExperiences.ts`).
+- **Cómo sé que está arreglado:** `scripts/check.mjs` incluye "travesia" y "Medellin": fallaba antes del cambio y ahora da `OK filtros`.
+
+### E-10 · Un campo podía mostrar algo distinto de lo filtrado · 2026-12-31 · fase 7
+- **Qué vi:** con el cursor en el buscador, al volver atrás salían los 2 resultados de "vela" con el campo vacío, y así se quedaba.
+- **Por qué pasaba:** el campo no se toca mientras tiene el foco, y nadie lo ponía al día después.
+- **Cómo se arregló:** `useSyncedInput` copia el valor de la URL también al salir del campo (`blur`), y sirve para los dos campos (`src/hooks/useSyncedInput.ts`).
+- **Cómo sé que está arreglado:** en Chromium, al salir del campo aparecen "vela" y "Croatia". Escribir rápido y salir enseguida no pierde letras.
+
+### E-11 · Las primeras fotos cargaban tarde · 2026-12-31 · fase 7
+- **Qué vi:** en desarrollo, Next.js avisaba de que la foto principal debía llevar `loading="eager"`.
+- **Por qué pasaba:** todas las fotos esperaban a que el navegador calculara si estaban a la vista.
+- **Cómo se arregló:** las cuatro primeras se cargan sin esperar (`src/components/ExperienceGrid.tsx`).
+- **Cómo sé que está arreglado:** en Chromium hay 4 fotos con prioridad de 100 y el aviso ya no sale.
+
+### E-12 · El formato del rating estaba repetido · 2026-12-31 · fase 7
+- **Qué vi:** la misma operación para mostrar "4,9" en la tarjeta y en el detalle.
+- **Por qué pasaba:** se copió al crear el detalle.
+- **Cómo se arregló:** las dos usan `formatRating` (`src/lib/formatRating.ts`).
+- **Cómo sé que está arreglado:** la tarjeta y la ficha siguen mostrando "4,9" en Chromium.
+
+### E-13 · Iconos de la plantilla sin usar · 2026-12-31 · fase 7
+- **Qué vi:** cinco archivos `.svg` en `public/` que nadie usaba.
+- **Por qué pasaba:** los trae `create-next-app`.
+- **Cómo se arregló:** borrados.
+- **Cómo sé que está arreglado:** ningún archivo de `src/` los nombra y `npm run build` termina bien.
+
+### E-14 · La documentación señalaba un archivo equivocado · 2026-12-31 · fase 7
+- **Qué vi:** E-02 decía que el arreglo estaba en `FilterBar.tsx`.
+- **Por qué pasaba:** en la fase 6 se movió a `Explorer.tsx` y no se actualizó.
+- **Cómo se arregló:** corregido en E-02.
+- **Cómo sé que está arreglado:** `handleClear` está en `src/components/Explorer.tsx`.
+
+## Límites conocidos
+
+Se conocen y se dejan así a propósito.
+
+| Qué pasa | Por qué se deja así |
+| --- | --- |
+| Si buscas "vela", abres una ficha y pulsas "Explorar" en las migas de pan, vuelven las 100 experiencias | "Explorar" lleva siempre al explorador completo, igual que en la Navbar. Para recuperar la búsqueda está el botón Atrás del navegador, que sí la conserva |
+| Safari podría dar error si se escribe muy deprisa durante mucho rato, porque limita cuántas veces seguidas se puede cambiar la URL | No se ha podido comprobar sin Safari. Evitarlo obliga a esperar un momento antes de escribir en la URL, y eso complica el código por un caso poco probable |
 
 ## Errores previsibles y su solución
 

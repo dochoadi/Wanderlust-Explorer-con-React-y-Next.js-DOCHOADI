@@ -9,9 +9,18 @@ export function useSyncedInput(value: string) {
 
   useEffect(() => {
     const input = inputRef.current;
-    if (input && input !== document.activeElement) {
-      input.value = value;
-    }
+    if (!input) return;
+
+    const sync = () => {
+      if (input !== document.activeElement) {
+        input.value = value;
+      }
+    };
+
+    sync();
+    // Si el valor cambió mientras el campo tenía el foco, se copia al salir.
+    input.addEventListener("blur", sync);
+    return () => input.removeEventListener("blur", sync);
   }, [value]);
 
   return inputRef;

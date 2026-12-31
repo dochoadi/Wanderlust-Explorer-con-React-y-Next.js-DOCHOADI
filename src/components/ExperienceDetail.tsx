@@ -7,6 +7,7 @@ import { FavoriteButton } from "@/components/FavoriteButton";
 import { PageLayout, PageTitle } from "@/components/PageLayout";
 import { useFavorites } from "@/hooks/useFavorites";
 import { categoryLabels } from "@/lib/categoryLabels";
+import { formatRating } from "@/lib/formatRating";
 import type { Experience } from "@/types/experience";
 
 interface ExperienceDetailProps {
@@ -107,7 +108,7 @@ export function ExperienceDetail({ experience }: ExperienceDetailProps) {
             <dt className="text-muted">Valoración</dt>
             <dd className="font-medium">
               <span aria-hidden="true">★ </span>
-              {experience.rating.toFixed(1).replace(".", ",")} de 5
+              {formatRating(experience.rating)} de 5
             </dd>
             <dt className="text-muted">Precio</dt>
             <dd className="text-3xl font-extrabold">{experience.price} €</dd>

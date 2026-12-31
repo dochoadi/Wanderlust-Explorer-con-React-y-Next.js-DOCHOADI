@@ -2,7 +2,7 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { experiences } from "@/data/experiences";
-import { filterExperiences } from "@/lib/filterExperiences";
+import { filterExperiences, MAX_FILTER_LENGTH } from "@/lib/filterExperiences";
 import type { Filters } from "@/lib/filterExperiences";
 
 export function useFilters() {
@@ -10,10 +10,15 @@ export function useFilters() {
   const pathname = usePathname();
 
   // Los filtros se leen siempre de la URL: no hay ninguna copia en useState.
+  // slice recorta los textos enormes, vengan del campo o de un enlace.
+  function readFilter(name: keyof Filters) {
+    return (searchParams.get(name) ?? "").slice(0, MAX_FILTER_LENGTH);
+  }
+
   const filters: Filters = {
-    search: searchParams.get("search") ?? "",
-    category: searchParams.get("category") ?? "",
-    destination: searchParams.get("destination") ?? "",
+    search: readFilter("search"),
+    category: readFilter("category"),
+    destination: readFilter("destination"),
   };
 
   const results = filterExperiences(experiences, filters);

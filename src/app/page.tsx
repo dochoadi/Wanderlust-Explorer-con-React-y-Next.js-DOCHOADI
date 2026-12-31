@@ -24,9 +24,9 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* La primera foto es más ancha; en móvil solo se ve esa */}
+      {/* La primera foto es más ancha; en móvil solo se ve y se descarga esa */}
       <ul className="mt-10 grid gap-4 sm:grid-cols-[2fr_1fr_1fr]">
-        {featured.map(({ id, title, destination, imageUrl }) => (
+        {featured.map(({ id, title, destination, imageUrl }, index) => (
           <li key={id} className="not-first:hidden sm:not-first:block">
             <Link href={`/experiences/${id}`} className="group block rounded-2xl">
               <div className="relative h-56 overflow-hidden rounded-2xl bg-line lg:h-72">
@@ -34,7 +34,7 @@ export default function HomePage() {
                   src={imageUrl}
                   alt={`Foto de ${title}`}
                   fill
-                  loading="eager"
+                  loading={index === 0 ? "eager" : "lazy"}
                   sizes="(min-width: 640px) 50vw, 100vw"
                   className="object-cover"
                 />

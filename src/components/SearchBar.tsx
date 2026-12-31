@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncedInput } from "@/hooks/useSyncedInput";
+import { MAX_FILTER_LENGTH } from "@/lib/filterExperiences";
 
 interface SearchBarProps {
   value: string;
@@ -27,6 +28,7 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
       <input
         ref={inputRef}
         type="search"
+        maxLength={MAX_FILTER_LENGTH}
         defaultValue={value}
         onChange={(event) => onChange(event.target.value)}
         aria-label="Buscar por título"

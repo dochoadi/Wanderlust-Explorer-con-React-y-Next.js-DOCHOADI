@@ -45,5 +45,8 @@ if (!existsSync(filterFile)) {
   assert.equal(run({ search: "zzzz" }).length, 0);
   assert.doesNotThrow(() => run({ search: "(" }), "un paréntesis no puede romper la búsqueda");
   assert.ok(run({ search: "." }).length < 100, "el punto se busca como punto, no como comodín");
+  assert.equal(run({ search: "travesia" }).length, run({ search: "travesía" }).length, "la búsqueda ignora las tildes");
+  assert.ok(run({ search: "travesia" }).length > 0, "\"travesia\" debe encontrar \"Travesía\"");
+  assert.ok(run({ destination: "Medellin" }).length > 0, "\"Medellin\" debe encontrar \"Medellín\"");
   console.log("OK filtros");
 }
