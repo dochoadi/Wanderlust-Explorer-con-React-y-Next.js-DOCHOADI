@@ -40,6 +40,18 @@ Plantilla para cada error (el asistente la rellena; tú revisas que la entiendes
 - **Cómo se arregló:** `scroll-mt-48` reserva ese hueco (`src/components/ExperienceCard.tsx`).
 - **Cómo sé que está arreglado:** en Chromium, 24 pasos hacia atrás con Mayús+Tab y ninguno queda tapado.
 
+### E-06 · Aviso de Next.js al abrir una ficha · 2026-12-31 · fase 5
+- **Qué vi:** en desarrollo, `params or searchParams accessed outside of <Suspense>`.
+- **Por qué pasaba:** leer el ID de la URL es una espera, y Next.js quiere saber qué mostrar mientras tanto.
+- **Cómo se arregló:** la lectura de `params` va en un componente dentro de `<Suspense>` (`src/app/experiences/[id]/page.tsx`).
+- **Cómo sé que está arreglado:** la consola del navegador queda sin avisos al abrir `/experiences/40`.
+
+### E-07 · El título de la pestaña volvía al general · 2026-12-31 · fase 5
+- **Qué vi:** en desarrollo, al entrar en una experiencia la pestaña seguía diciendo "Wanderlust Explorer". En la versión compilada iba bien.
+- **Por qué pasaba:** en desarrollo, Next.js repone su título un instante después de nuestro `useEffect`.
+- **Cómo se arregló:** el `useEffect` vigila ese cambio con un `MutationObserver` y vuelve a poner el título; al salir deja de vigilar (`src/components/ExperienceDetail.tsx`). Antes probé `generateMetadata`, pero en la versión compilada dejaba el título viejo al volver.
+- **Cómo sé que está arreglado:** 47 visitas en Chromium, con red rápida y lenta y en las dos versiones: título correcto al entrar y al volver.
+
 ## Errores previsibles y su solución
 
 Probados con Next.js 16.5.3 en una app mínima, antes de empezar.

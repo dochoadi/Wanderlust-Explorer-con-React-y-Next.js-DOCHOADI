@@ -10,6 +10,7 @@
 | 2026-12-31 | 3 · Navbar, tarjetas y favoritos | `FavoritesProvider` y `useFavorites`, `Navbar`, `ExperienceCard`, `ExperienceGrid`, paleta propia (acento azul cobalto) y `/experiences` provisional con las 100 tarjetas | `npm run lint` y `npm run build` sin errores. En Chromium, con un script temporal: 100 tarjetas; 1, 2 y 4 columnas a 375, 768 y 1280 px sin scroll horizontal; el corazón se rellena y se vacía con ratón y se marca con teclado, no abre el detalle y se conserva al ir a Inicio y volver; enlace activo correcto en `/`, `/experiences` y `/experiences/1`. El detalle, Favoritos y Perfil dan 404 hasta la fase 5. Queda un aviso de rendimiento en desarrollo: Next.js sugiere `loading="eager"` en las primeras fotos | `feat: añadir navbar, tarjetas y favoritos` |
 | 2026-12-31 | Arreglo | Sombra suave en la etiqueta de categoría y el corazón | Captura en Chromium: se distinguen sobre una foto de niebla. `npm run lint` y `npm run build` sin errores | `style: mejorar contraste en tarjetas` |
 | 2026-12-31 | 4 · Búsqueda y filtros en la URL | `filterExperiences`, `useFilters`, `useSyncedInput`, `SearchBar`, `FilterBar` y `Explorer` dentro de `<Suspense>`. Revisión con `code-review`: cinco fallos corregidos (E-01 a E-05) | `node scripts/check.mjs` da `OK dataset` y `OK filtros`; `npm run lint`, `npx tsc --noEmit` y `npm run build` sin errores. En Chromium, 11 pruebas con un script temporal: enlace con filtros, filtros solos y combinados, `(` y otros símbolos, `zzzz`, limpiar, navegar y volver, móvil vertical y horizontal, y teclado. En la versión compilada solo aparecen los 404 de las páginas de la fase 5. Pendiente de comprobar a mano: "Limpiar filtros" en un iPhone real | `feat: añadir búsqueda y filtros en la URL` |
+| 2026-12-31 | 5 · Resto de páginas | Portada, detalle, Favoritos, Perfil y página de no encontrado. Piezas comunes nuevas: `FavoriteButton` y `ButtonLink`. Dos errores corregidos (E-06 y E-07) | `npm run lint`, `npm run build` (100 fichas preparadas) y `node scripts/check.mjs` sin errores. En Chromium, en desarrollo y en la versión compilada: marcar 3 corazones, verlos en Favoritos y el 3 en Perfil, quitar uno desde el detalle y ver 2, sin recargar la página; título de la pestaña correcto al entrar y al volver; `/experiences/999` y `/nada` muestran la página en español; sin scroll horizontal y con un solo h1 a 375, 768 y 1280 px. Las 11 pruebas de la fase 4 siguen pasando. `/experiences/999` responde con código 200 y `noindex`, no 404: es lo documentado por Next.js cuando `notFound()` va dentro de `<Suspense>` | `feat: completar páginas` |
 
 ## Qué debes hacer (imágenes 1 y 2)
 
@@ -18,15 +19,15 @@ Marca `[x]` solo lo comprobado, y añade al final de la línea cómo se comprob�
 ### Setup y dataset
 - [x] Proyecto creado con `create-next-app` (TypeScript, Tailwind, App Router) — `package.json`, `tsconfig.json` y `src/app/` existen, y `npm run build` termina sin errores
 - [x] 100 experiencias en `src/data/experiences.ts` — `node scripts/check.mjs` da `OK dataset`
-- [ ] `interface Experience` definida y usada en todo el proyecto
+- [x] `interface Experience` definida y usada en todo el proyecto — la importan el dataset, el filtro, la tarjeta, la cuadrícula y el detalle; `npm run build` comprueba los tipos
 - [x] Sección `## Design References` en el README con 2-3 UIs reales — leída en `README.md`: Airbnb Experiences, GetYourGuide y Viator, con enlace e idea de cada una
 
 ### Páginas y enrutamiento
-- [ ] Home `/` con hero y botón a `/experiences`
+- [x] Home `/` con hero y botón a `/experiences` — `src/app/page.tsx`; el botón abre el explorador en Chromium
 - [x] Explorador `/experiences` con las 100 tarjetas en cuadrícula — contadas en Chromium: 100 tarjetas, de 1 a 4 columnas
-- [ ] Detalle `/experiences/[id]` lee el ID de la URL y muestra todo
-- [ ] Favoritos `/favorites` muestra solo los marcados
-- [ ] Perfil `/profile` con usuario simulado y contador de favoritos
+- [x] Detalle `/experiences/[id]` lee el ID de la URL y muestra todo — `/experiences/40` muestra título, descripción, categoría, destino, precio, valoración y foto
+- [x] Favoritos `/favorites` muestra solo los marcados — marcados 3, salen 3
+- [x] Perfil `/profile` con usuario simulado y contador de favoritos — pone 3, y 2 al quitar uno
 
 ### Búsqueda y filtros
 - [x] Barra de búsqueda por título — `src/components/SearchBar.tsx`; "VELA" filtra en Chromium
@@ -49,7 +50,7 @@ Marca `[x]` solo lo comprobado, y añade al final de la línea cómo se comprob�
 ### UI y calidad
 - [ ] Responsiva (móvil y escritorio)
 - [x] Mensaje "No se encontraron resultados" — buscado "zzzz" en Chromium
-- [ ] Navbar en todas las páginas, con enlace activo mediante `usePathname`
+- [x] Navbar en todas las páginas, con enlace activo mediante `usePathname` — está en `src/app/layout.tsx`; visto en las capturas
 - [ ] Sin librerías externas de estado
 
 ## Qué se evalúa (imagen 3)
