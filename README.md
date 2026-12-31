@@ -10,6 +10,7 @@ App multipágina para descubrir, buscar, filtrar y guardar experiencias de viaje
 | --- | --- |
 | [PROMPTS.md](PROMPTS.md) | Los prompts, en orden, con lo que hace cada uno |
 | [docs/LOG.md](docs/LOG.md) | Diario y listas de requisitos y evaluación |
+| [docs/VERIFICACION.md](docs/VERIFICACION.md) | Pruebas de cada fase, con capturas |
 | [docs/ERRORES.md](docs/ERRORES.md) | Errores encontrados y cómo se resolvieron |
 | [.claude/skills](.claude/skills) | Skill de diseño `frontend-design`, de Anthropic (licencia Apache 2.0) |
 | [AGENTS.md](AGENTS.md) | Reglas que sigue el asistente de IA |

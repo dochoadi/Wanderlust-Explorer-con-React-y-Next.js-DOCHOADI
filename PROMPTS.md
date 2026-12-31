@@ -1,6 +1,6 @@
 # Prompts para construir Wanderlust Explorer en Codespaces
 
-Son 10 fases. En cada una copias el prompt en Claude y él hace el resto: ejecuta los comandos, comprueba, enciende la app, hace el commit y lo sube a GitHub. **Tú no escribes nada en la terminal.** Después miras el resultado en el navegador. No pases a la siguiente fase si algo no va bien: usa el prompt "Algo falla" del final.
+Son 10 fases. En cada una copias el prompt en Claude y él hace el resto: ejecuta los comandos, comprueba, enciende la app, hace el commit y lo sube a GitHub. **Tú no escribes nada en la terminal.** Después se revisa cada fase aparte y el resultado queda en [docs/VERIFICACION.md](docs/VERIFICACION.md). No pases a la siguiente fase si algo no va bien: usa el prompt "Algo falla" del final.
 
 ## Antes de empezar
 
@@ -53,7 +53,7 @@ Actualiza docs/LOG.md y explícame para qué sirve cada carpeta creada, en una f
 Cierra la fase con el commit "chore: crear proyecto Next.js".
 ```
 
-**Compruébalo tú:** al abrir el puerto 3000 ves la página de inicio de Next.js.
+**Cómo se sabe que quedó bien:** al abrir el puerto 3000 ves la página de inicio de Next.js.
 
 ---
 
@@ -87,7 +87,7 @@ Actualiza docs/LOG.md y explícame qué es una interface con un ejemplo de la vi
 Cierra la fase con el commit "feat: añadir dataset y tipos".
 ```
 
-**Compruébalo tú:** Claude te enseña el resultado `OK dataset`. El aviso `MODULE_TYPELESS_PACKAGE_JSON` es normal.
+**Cómo se sabe que quedó bien:** Claude te enseña el resultado `OK dataset`. El aviso `MODULE_TYPELESS_PACKAGE_JSON` es normal.
 
 ---
 
@@ -117,7 +117,7 @@ Actualiza docs/LOG.md y explícame el camino de un clic en el corazón: qué fun
 Cierra la fase con el commit "feat: añadir navbar, tarjetas y favoritos".
 ```
 
-**Compruébalo tú:** en `/experiences` hay 100 tarjetas y el corazón se rellena y se vacía.
+**Cómo se sabe que quedó bien:** en `/experiences` hay 100 tarjetas y el corazón se rellena y se vacía.
 
 ---
 
@@ -151,7 +151,7 @@ Actualiza docs/LOG.md y explícame qué ocurre, paso a paso, desde que escribo u
 Cierra la fase con el commit "feat: añadir búsqueda y filtros en la URL".
 ```
 
-**Compruébalo tú:**
+**Cómo se sabe que quedó bien:**
 - Añade `?search=vela&category=adventure&destination=Croatia` a `/experiences`: los campos salen rellenos y ya filtrados.
 - Prueba cada filtro solo y luego combinado. Mira cómo cambia la URL.
 - Escribe `(`: no debe romperse nada.
@@ -182,7 +182,7 @@ Actualiza docs/LOG.md y explícame por qué unas páginas son de servidor y otra
 Cierra la fase con el commit "feat: completar páginas".
 ```
 
-**Compruébalo tú:** marca 3 favoritos, entra en Favoritos (salen 3) y en Perfil (pone 3). Navega con los enlaces, sin recargar: si recargas se borran, y es lo esperado. Prueba también `/experiences/999`.
+**Cómo se sabe que quedó bien:** marca 3 favoritos, entra en Favoritos (salen 3) y en Perfil (pone 3). Navega con los enlaces, sin recargar: si recargas se borran, y es lo esperado. Prueba también `/experiences/999`.
 
 ---
 
@@ -206,7 +206,7 @@ Actualiza docs/LOG.md.
 Cierra la fase con el commit "style: mejorar diseño responsivo".
 ```
 
-**Compruébalo tú:** abre la app en una pestaña, pulsa `F12`, activa la vista de móvil y recorre las cinco páginas.
+**Cómo se sabe que quedó bien:** abre la app en una pestaña, pulsa `F12`, activa la vista de móvil y recorre las cinco páginas.
 
 ---
 
@@ -235,7 +235,7 @@ Arregla los fallos de la lista. Anota cada uno en docs/ERRORES.md con la plantil
 Cierra la fase con el commit "docs: auditar criterios de evaluación".
 ```
 
-**Compruébalo tú:** los 12 criterios están en ✅. Los que quedaron "a mano" los has mirado tú.
+**Cómo se sabe que quedó bien:** los 12 criterios están en ✅. Los que quedaron "a mano" los has mirado tú.
 
 ---
 
@@ -260,7 +260,7 @@ Haz solo la fase 8: resumen del proyecto. Las fotos y el README se hacen despué
 Cierra la fase con el commit "docs: añadir resumen final".
 ```
 
-**Compruébalo tú:** lee `docs/RESUMEN.md` e intenta responder las 10 preguntas sin mirar.
+**Cómo se sabe que quedó bien:** lee `docs/RESUMEN.md` e intenta responder las 10 preguntas sin mirar.
 
 ---
 
@@ -290,7 +290,7 @@ Actualiza docs/LOG.md y explícame qué es una licencia Creative Commons y por q
 Cierra la fase con el commit "feat: usar fotos reales con créditos".
 ```
 
-**Compruébalo tú:** recorre `/experiences` y mira si cada foto encaja con su título. Si alguna no te convence, díselo a Claude con el título de la experiencia.
+**Cómo se sabe que quedó bien:** recorre `/experiences` y mira si cada foto encaja con su título. Si alguna no te convence, díselo a Claude con el título de la experiencia.
 
 ---
 
@@ -327,7 +327,7 @@ Haz solo la fase 10: un README.md de portada, visual e interactivo dentro de lo 
 Cierra la fase con el commit "docs: crear README de portada".
 ```
 
-**Compruébalo tú:** abre el repositorio en GitHub. El GIF se mueve, las imágenes cargan, los diagramas se dibujan y las secciones se despliegan.
+**Cómo se sabe que quedó bien:** abre el repositorio en GitHub. El GIF se mueve, las imágenes cargan, los diagramas se dibujan y las secciones se despliegan.
 
 **Entrega:** comparte la URL del repositorio con tu instructor. Si despliegas en Vercel, pon la URL en la descripción del repositorio (es un plus, no un requisito).
 
