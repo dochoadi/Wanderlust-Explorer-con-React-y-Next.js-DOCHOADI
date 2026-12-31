@@ -1,26 +1,31 @@
 @import "tailwindcss";
 
+/* Paleta de carta náutica: aguas claras, tinta marina y un único acento cobalto */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3f8fb;
+  --surface: #ffffff;
+  --foreground: #12283f;
+  --muted: #4a6076;
+  --line: #d3e0e9;
+  --accent: #1d43c6;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-bricolage);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
