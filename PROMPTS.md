@@ -1,6 +1,6 @@
 # Prompts para construir Wanderlust Explorer en Codespaces
 
-Son 8 fases. En cada una copias el prompt en Claude y él hace el resto: ejecuta los comandos, comprueba, enciende la app, hace el commit y lo sube a GitHub. **Tú no escribes nada en la terminal.** Después miras el resultado en el navegador. No pases a la siguiente fase si algo no va bien: usa el prompt "Algo falla" del final.
+Son 9 fases. En cada una copias el prompt en Claude y él hace el resto: ejecuta los comandos, comprueba, enciende la app, hace el commit y lo sube a GitHub. **Tú no escribes nada en la terminal.** Después miras el resultado en el navegador. No pases a la siguiente fase si algo no va bien: usa el prompt "Algo falla" del final.
 
 ## Antes de empezar
 
@@ -241,12 +241,12 @@ Cierra la fase con el commit "docs: auditar criterios de evaluación".
 
 ---
 
-## Fase 8 · Resumen en lenguaje coloquial y entrega
+## Fase 8 · Resumen en lenguaje coloquial
 
 **Qué pasa aquí:** sale el documento para entender y defender el proyecto.
 
 ```text
-Haz solo la fase 8: documentación final.
+Haz solo la fase 8: resumen del proyecto. El README se hace en la fase 9.
 
 1. Crea docs/RESUMEN.md, escrito como si se lo contaras a un amigo que no programa. Basado en el código real, no en lo que se planeó:
    - Qué hace la app, en un párrafo
@@ -256,14 +256,50 @@ Haz solo la fase 8: documentación final.
    - Qué problemas hubo y cómo se resolvieron (de docs/ERRORES.md)
    - Qué no hace la app y por qué
    - 10 preguntas que podría hacerme el instructor, con respuestas cortas y el archivo donde se ve
-2. Actualiza README.md: quita el aviso de "en preparación", añade funciones, cómo ejecutarlo en Codespaces, estructura de carpetas y enlace al resumen. Conserva "## Design References".
-3. Borra los .gitkeep que queden.
-4. Ejecuta npm run build y node scripts/check.mjs por última vez y cierra docs/LOG.md.
+2. Borra los .gitkeep que queden.
+3. Ejecuta npm run build y node scripts/check.mjs y actualiza docs/LOG.md.
 
 Cierra la fase con el commit "docs: añadir resumen final".
 ```
 
 **Compruébalo tú:** lee `docs/RESUMEN.md` e intenta responder las 10 preguntas sin mirar.
+
+---
+
+## Fase 9 · README de portada y entrega
+
+**Qué pasa aquí:** el README es lo primero que ve tu instructor. Se hace al final porque necesita capturas de la app terminada. GitHub no permite JavaScript en un README, así que lo "interactivo" se consigue con un GIF, secciones que se despliegan, imágenes en las que se puede hacer clic y diagramas.
+
+```text
+Haz solo la fase 9: un README.md de portada, visual e interactivo dentro de lo que GitHub permite. Describe solo lo que la app hace de verdad: lee el código antes de escribir.
+
+1. Capturas reales de la app en docs/images/:
+   - Instala Playwright, Chromium y ffmpeg fuera del proyecto (en /tmp). No cambies package.json ni package-lock.json
+   - Con la app en http://localhost:3000, y esperando a que carguen las imágenes, captura a 1280x800: home.png, explorer.png, filters.png (/experiences?search=vela&category=adventure&destination=Croatia), detail.png, favorites.png y profile.png
+   - Captura mobile.png a 390x844
+   - Para favorites.png y profile.png marca antes 3 corazones y navega con los enlaces de la Navbar: al recargar se borran
+   - demo.gif, de 10-15 segundos y menos de 5 MB: buscar "vela", ver cambiar los resultados, marcar un corazón y abrir Favoritos
+   - Abre cada imagen y comprueba que no sale en blanco ni a medio cargar. Si no puedes generarlas, dímelo y dame la lista para hacerlas yo. No uses imágenes falsas
+2. README.md en español, en este orden:
+   - Portada centrada: nombre, una frase, badges (Next.js, React, TypeScript, Tailwind, con las versiones de package.json) y botón de Codespaces
+   - demo.gif
+   - Índice con enlaces a cada sección
+   - "Qué puedes hacer": las funciones, cada una con el archivo donde está
+   - "Recorrido": tabla con las capturas; cada imagen enlaza a su versión grande
+   - "Pruébalo": 3 filtros de ejemplo con su URL y el resultado esperado
+   - "Cómo funciona": un diagrama mermaid del camino URL → useFilters → tarjetas y otro de los favoritos
+   - Secciones desplegables con <details>: estructura de carpetas, decisiones técnicas, errores resueltos y preguntas frecuentes
+   - "Requisitos cumplidos": los 12 criterios de evaluación con enlace a la prueba en docs/LOG.md
+   - "Cómo ejecutarlo" en Codespaces y en local
+   - "## Design References", conservando el título exacto y su contenido
+   - Enlaces a docs/RESUMEN.md, docs/LOG.md, docs/ERRORES.md y PROMPTS.md
+3. Texto alternativo en todas las imágenes. Rutas relativas. Comprueba que cada archivo enlazado existe.
+4. Quita el aviso "en preparación". Ejecuta npm run lint, npm run build y node scripts/check.mjs, y cierra docs/LOG.md.
+
+Cierra la fase con el commit "docs: crear README de portada".
+```
+
+**Compruébalo tú:** abre el repositorio en GitHub. El GIF se mueve, las imágenes cargan, los diagramas se dibujan y las secciones se despliegan.
 
 **Entrega:** comparte la URL del repositorio con tu instructor. Si despliegas en Vercel, pon la URL en la descripción del repositorio (es un plus, no un requisito).
 
@@ -277,6 +313,18 @@ Cierra la fase con el commit "docs: añadir resumen final".
 Tengo este error en la fase NÚMERO: PEGA AQUÍ EL MENSAJE COMPLETO
 Lo que hice justo antes: DESCRÍBELO
 Mira primero docs/ERRORES.md. Explícame la causa en sencillo, arréglala en su origen y anótala en docs/ERRORES.md. Comprueba que el error ya no sale y cierra la fase con un commit que empiece por "fix:".
+```
+
+**Revisar si una fase quedó bien:**
+
+```text
+Revisa la fase NÚMERO de PROMPTS.md. Lee antes AGENTS.md.
+
+1. Mira git status y git log, y comprueba si hay commits sin subir a GitHub.
+2. Repasa punto por punto lo que pedía la fase y dime cuáles cumplen y cuáles no, con la prueba de cada uno.
+3. Ejecuta las comprobaciones de la fase.
+4. Completa lo que falte. Si la fase no se había hecho, hazla entera.
+5. Haz git pull --rebase --autostash y cierra la fase con su commit. Confírmame que el push ha llegado a GitHub.
 ```
 
 **No entiendo algo:**

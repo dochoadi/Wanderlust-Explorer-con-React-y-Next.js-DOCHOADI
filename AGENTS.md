@@ -19,7 +19,7 @@ Cuando el prompt diga "Cierra la fase", haz esto en orden y sin que te lo pidan:
 2. Actualiza `docs/LOG.md` (y `docs/ERRORES.md` si hubo errores).
 3. Si `http://localhost:3000` no responde y ya existe `package.json`, arranca `npm run dev` en segundo plano y déjalo encendido. Si ya responde, no arranques otro.
 4. Revisa `git status`: no subas `.env`, `node_modules` ni `.next`.
-5. `git add -A`, commit con el mensaje indicado y `git push` a la rama actual. Nunca `--force`. Si el push falla, explica por qué; no lo des por hecho.
+5. `git add -A`, commit con el mensaje indicado, `git pull --rebase` y `git push` a la rama actual. Nunca `--force`. Si el push falla, explica por qué; no lo des por hecho.
 6. Termina con: qué se hizo en lenguaje coloquial, resultado de las comprobaciones, si el push llegó a GitHub y qué tiene que mirar la persona en el navegador.
 
 Con alguna comprobación en rojo, no hagas commit: explica qué falla.
