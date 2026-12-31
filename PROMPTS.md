@@ -367,5 +367,13 @@ Explícame el archivo RUTA como si llevara dos semanas programando. Qué hace, q
 **Vuelvo otro día:**
 
 ```text
-Lee AGENTS.md, docs/LOG.md, docs/ERRORES.md y el historial de git. Dime en qué fase estamos, qué funciona y cuál es el siguiente paso. No cambies nada.
+Retomamos el proyecto. Ejecuta tú todos los comandos.
+
+1. Mira git status. Si hay cambios sin guardar, dime cuáles son y no los borres.
+2. Haz git pull --rebase --autostash. Si hay conflicto, párate y explícamelo.
+3. Lee AGENTS.md, PROMPTS.md, docs/LOG.md, docs/VERIFICACION.md y los últimos commits.
+4. Si falta node_modules, ejecuta npm install. Si http://localhost:3000 no responde, arranca npm run dev en segundo plano.
+5. Ejecuta node scripts/check.mjs y npm run lint para confirmar que todo sigue bien.
+6. Dime en pocas líneas qué fases están terminadas, si alguna quedó a medias y cuál es la siguiente.
+7. Continúa con esa fase siguiendo su prompt de PROMPTS.md. Si quedó a medias, aprovecha lo que ya esté hecho. Respeta sus paradas: si pide mi visto bueno, espera.
 ```
