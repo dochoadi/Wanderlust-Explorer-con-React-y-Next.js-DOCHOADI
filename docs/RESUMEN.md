@@ -73,42 +73,44 @@ Falta probarla en un móvil real, en Safari y con un lector de pantalla.
 
 ## 10 preguntas que podría hacerte el instructor
 
+Las respuestas están escritas como las dirías hablando. Debajo de cada una está el archivo donde se ve, por si te piden enseñarlo.
+
 **1. El enunciado pide pasar los favoritos como props. ¿Por qué usas Context?**
-Uso los dos. La lista tiene que sobrevivir al cambiar de página, así que vive en el layout, que está por encima de todas. Pero en Next.js un layout no puede pasar props a sus páginas, y Context salva ese tramo. A partir de ahí van como props: el explorador los pasa a la cuadrícula, y la cuadrícula a cada tarjeta. La tarjeta no sabe que existe Context. Tampoco es una librería: viene con React.
+Uso las dos cosas. La lista de favoritos la necesitan varias páginas, así que la puse arriba del todo, en el layout. El problema es que en Next.js el layout no puede darles props a las páginas. Context es como el wifi: lo pones en un sitio y llega a todas las habitaciones. Una vez en la página, ya va todo por props, de la página a la cuadrícula y de la cuadrícula a la tarjeta. Y no es una librería aparte, viene con React.
 *Dónde:* [useFavorites.tsx](../src/hooks/useFavorites.tsx), [layout.tsx](../src/app/layout.tsx), [ExperienceGrid.tsx](../src/components/ExperienceGrid.tsx)
 
 **2. ¿Para qué sirve el `MutationObserver` del detalle?**
-Es un vigilante que avisa cuando algo cambia en la página. Mi `useEffect` pone el título de la experiencia en la pestaña, pero mientras se programa Next.js vuelve a poner el general un instante después. El vigilante lo ve y repone el mío. Al salir de la ficha deja de vigilar y vuelve el título anterior. En la versión compilada el título ya salía bien sin él.
+Es un vigilante. Cuando abres una experiencia, yo pongo su nombre en la pestaña del navegador. Pero mientras estás programando, Next.js llega un momento después y lo pisa con el título general. El vigilante se da cuenta y vuelve a poner el mío. Cuando sales de la ficha, se va a casa. En la web ya terminada funcionaba bien sin él; está para que también funcione mientras programas.
 *Dónde:* [ExperienceDetail.tsx](../src/components/ExperienceDetail.tsx), y el error E-07
 
 **3. ¿Por qué el buscador no guarda su texto en `useState`?**
-Porque ese texto ya está en la dirección. Con dos copias, tarde o temprano una dice una cosa y la otra, otra. Con una sola, el enlace se puede compartir y los campos se rellenan solos. El campo muestra lo que tecleas por su cuenta, como cualquier campo de una web, y `useSyncedInput` lo pone al día si la dirección cambia por otro motivo, como al limpiar los filtros.
+Porque ya está guardado en la dirección de la página. Si lo guardo también en otro sitio, tengo dos notas con lo mismo, y un día una dirá "vela" y la otra "yoga". Con una sola no hay lío. Y me llevo un regalo: copias el enlace, se lo mandas a alguien y ve justo lo mismo que tú.
 *Dónde:* [useFilters.ts](../src/hooks/useFilters.ts), [useSyncedInput.ts](../src/hooks/useSyncedInput.ts), [SearchBar.tsx](../src/components/SearchBar.tsx)
 
 **4. ¿Qué hace tu custom hook principal?**
-`useFilters` lee los tres filtros de la dirección, calcula los resultados y ofrece dos funciones: cambiar un filtro y limpiarlos todos. Así el explorador solo se ocupa de pintar.
+Se llama `useFilters` y es el que hace el trabajo sucio. Mira la dirección, saca qué estás buscando, repasa las 100 experiencias y me da las que encajan. También sabe cambiar un filtro o borrarlos todos. Así la página del explorador no se complica: pide los resultados y los pinta.
 *Dónde:* [useFilters.ts](../src/hooks/useFilters.ts)
 
 **5. ¿Qué pasa si alguien busca un paréntesis?**
-Nada malo. En una regex, `(` es una orden, y suelto daría error. Antes de crearla se le pone delante una barra invertida, que significa "esto es texto normal".
+Nada, sale "No se encontraron resultados" y ya está. Tiene truco: en una regex el paréntesis es una orden, no una letra, y si lo dejas suelto la página se rompe. Así que antes de buscar le pongo delante una barra invertida, que es como decirle "tranquilo, esto es solo un paréntesis".
 *Dónde:* `escapeRegExp`, en [filterExperiences.ts](../src/lib/filterExperiences.ts)
 
 **6. ¿Cómo sabes que tus `useEffect` no entran en bucle?**
-Cada uno se repite solo si cambia lo que pone entre corchetes: `[value]` en los campos y `[experience.title]` en la ficha. Además, ninguno cambia ese valor, así que no se llama a sí mismo.
+Porque cada uno tiene puesto entre corchetes qué tiene que cambiar para que se active. El de los campos mira el texto del filtro, y el de la ficha, el título de la experiencia. Y ninguno de los dos cambia eso que mira. Es como una alarma que salta al abrir la puerta: si ella no abre la puerta, no puede saltar sola una y otra vez.
 *Dónde:* [useSyncedInput.ts](../src/hooks/useSyncedInput.ts), [ExperienceDetail.tsx](../src/components/ExperienceDetail.tsx)
 
 **7. ¿Por qué se cambia de página sin recargar, y qué pasaría si se recargara?**
-Porque los enlaces son `<Link>`, de Next.js, que cambia solo el contenido. Con un `<a>` normal se recargaría todo y se perderían los favoritos.
+Porque uso `<Link>`, que cambia solo lo de dentro y deja el resto como está. Es como cambiar de canal sin apagar la tele. Con un enlace normal, un `<a>`, la apagas y la enciendes cada vez: tarda más y se borran los favoritos, que solo viven en la memoria.
 *Dónde:* [Navbar.tsx](../src/components/Navbar.tsx)
 
 **8. ¿Por qué unas páginas son de servidor y otras de cliente?**
-La portada es igual para todos, así que llega preparada desde el servidor. Favoritos y Perfil dependen de lo que has marcado, y eso solo lo sabe tu navegador: por eso empiezan con `"use client"`. La ficha mezcla los dos: el servidor busca la experiencia y un componente de cliente pone el corazón.
+Es como un restaurante. La carta es igual para todo el mundo, así que ya está impresa: esa es la portada, que viene hecha del servidor. Tu comanda depende de lo que pidas tú: esos son Favoritos y Perfil, que se montan en tu navegador porque solo él sabe qué has marcado. La ficha tiene de las dos: el servidor busca la experiencia y tu navegador se encarga del corazón.
 *Dónde:* [page.tsx de Inicio](../src/app/page.tsx), [page.tsx de Favoritos](../src/app/favorites/page.tsx), [page.tsx de la ficha](../src/app/experiences/%5Bid%5D/page.tsx)
 
 **9. ¿Para qué sirve la interface `Experience`?**
-Es un formulario con casillas obligatorias. Si a una experiencia le falta el precio, o el precio no es un número, TypeScript avisa antes de publicar la web. Está definida una sola vez y la usa todo el proyecto.
+Es un formulario con casillas obligatorias. Toda experiencia tiene que traer título, precio, destino y lo demás. Si me dejo el precio, o pongo "barato" en vez de un número, TypeScript me avisa antes de que nadie abra la web. Está escrito una sola vez y lo usa todo el proyecto.
 *Dónde:* [experience.ts](../src/types/experience.ts)
 
 **10. ¿Qué pasa si abro `/experiences/999`?**
-No hay ninguna experiencia con ese número, así que se llama a `notFound()` y sale "No encontramos esta página". Por dentro la respuesta lleva el código 200 y no 404, porque la página ya había empezado a enviarse. Next.js añade una marca para que los buscadores no la guarden.
+Sale una página que dice "No encontramos esta página", con un botón para volver al explorador. Solo hay 100, así que la 999 no existe. Un detalle para quien mire por dentro: la respuesta lleva el código 200 en vez de 404. Es porque Next.js empieza a mandar la página antes de saber que no existe, y ya no puede cambiar el código. Para compensarlo, le pone una marca que dice a Google que no la guarde.
 *Dónde:* [page.tsx de la ficha](../src/app/experiences/%5Bid%5D/page.tsx), [not-found.tsx](../src/app/not-found.tsx)
