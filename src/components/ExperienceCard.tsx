@@ -17,11 +17,12 @@ export function ExperienceCard({
   const { id, title, category, destination, price, rating, imageUrl } =
     experience;
 
+  // scroll-mt-48 deja hueco para la barra fija al recorrer las tarjetas con el teclado
   return (
     <article className="relative h-full">
       <Link
         href={`/experiences/${id}`}
-        className="group flex h-full flex-col rounded-2xl"
+        className="group flex h-full scroll-mt-48 flex-col rounded-2xl"
       >
         <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-line">
           <Image
@@ -56,7 +57,7 @@ export function ExperienceCard({
         aria-pressed={isFavorite}
         aria-label={`Guardar ${title} en favoritos`}
         onClick={() => onToggleFavorite(id)}
-        className="absolute top-2 right-2 flex size-11 cursor-pointer items-center justify-center rounded-full bg-surface text-accent shadow-badge"
+        className="absolute top-2 right-2 flex size-11 scroll-mt-48 cursor-pointer items-center justify-center rounded-full bg-surface text-accent shadow-badge"
       >
         <svg
           aria-hidden="true"

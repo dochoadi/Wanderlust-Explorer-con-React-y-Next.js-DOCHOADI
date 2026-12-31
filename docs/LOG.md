@@ -8,6 +8,8 @@
 | 2026-12-31 | 1 · Crear el proyecto | Esqueleto de Next.js 16.5.3 en la raíz, permisos para Codespaces y picsum.photos en `next.config.ts`, idioma, título y descripción en `layout.tsx` | `npm run lint`, `npm run build` y `npx tsc --noEmit` sin errores. `localhost:3000` responde 200 con `lang="es"` y el título correcto. Una petición simulada desde `*.app.github.dev` da 200 y desde otro dominio, 403. `git diff` vacío en README, PROMPTS, docs y scripts antes de esta entrada. Las fotos de picsum se probarán en la fase 3 | `chore: crear proyecto Next.js` |
 | 2026-12-31 | 2 · Datos y tipos | `CATEGORIES`, `Category` y `Experience` en `src/types/experience.ts`, y 100 experiencias escritas una a una en `src/data/experiences.ts` | `node scripts/check.mjs` da `OK dataset`; `npx tsc --noEmit` y `npm run lint` sin errores. Con un script temporal: ids del 1 al 100 en orden, 48 países, rating entre 3.8 y 5, descripciones únicas de 2-3 frases, URL de imagen correcta y dos de Adventure en Croatia con "vela". No se ha mirado cada foto: son aleatorias de picsum | `feat: añadir dataset y tipos` |
 | 2026-12-31 | 3 · Navbar, tarjetas y favoritos | `FavoritesProvider` y `useFavorites`, `Navbar`, `ExperienceCard`, `ExperienceGrid`, paleta propia (acento azul cobalto) y `/experiences` provisional con las 100 tarjetas | `npm run lint` y `npm run build` sin errores. En Chromium, con un script temporal: 100 tarjetas; 1, 2 y 4 columnas a 375, 768 y 1280 px sin scroll horizontal; el corazón se rellena y se vacía con ratón y se marca con teclado, no abre el detalle y se conserva al ir a Inicio y volver; enlace activo correcto en `/`, `/experiences` y `/experiences/1`. El detalle, Favoritos y Perfil dan 404 hasta la fase 5. Queda un aviso de rendimiento en desarrollo: Next.js sugiere `loading="eager"` en las primeras fotos | `feat: añadir navbar, tarjetas y favoritos` |
+| 2026-12-31 | Arreglo | Sombra suave en la etiqueta de categoría y el corazón | Captura en Chromium: se distinguen sobre una foto de niebla. `npm run lint` y `npm run build` sin errores | `style: mejorar contraste en tarjetas` |
+| 2026-12-31 | 4 · Búsqueda y filtros en la URL | `filterExperiences`, `useFilters`, `useSyncedInput`, `SearchBar`, `FilterBar` y `Explorer` dentro de `<Suspense>`. Revisión con `code-review`: cinco fallos corregidos (E-01 a E-05) | `node scripts/check.mjs` da `OK dataset` y `OK filtros`; `npm run lint`, `npx tsc --noEmit` y `npm run build` sin errores. En Chromium, 11 pruebas con un script temporal: enlace con filtros, filtros solos y combinados, `(` y otros símbolos, `zzzz`, limpiar, navegar y volver, móvil vertical y horizontal, y teclado. En la versión compilada solo aparecen los 404 de las páginas de la fase 5. Pendiente de comprobar a mano: "Limpiar filtros" en un iPhone real | `feat: añadir búsqueda y filtros en la URL` |
 
 ## Qué debes hacer (imágenes 1 y 2)
 
@@ -27,12 +29,12 @@ Marca `[x]` solo lo comprobado, y añade al final de la línea cómo se comprob�
 - [ ] Perfil `/profile` con usuario simulado y contador de favoritos
 
 ### Búsqueda y filtros
-- [ ] Barra de búsqueda por título
-- [ ] Regex case-insensitive
-- [ ] Filtro de categoría con las cinco categorías
-- [ ] Filtro de destino por ciudad o país
-- [ ] Filtros y búsqueda en la URL con `useSearchParams` y `usePathname`
-- [ ] Los inputs se prerrellenan al cargar una URL con filtros
+- [x] Barra de búsqueda por título — `src/components/SearchBar.tsx`; "VELA" filtra en Chromium
+- [x] Regex case-insensitive — `src/lib/filterExperiences.ts`; `check.mjs` busca "VELA" y encuentra "vela"
+- [x] Filtro de categoría con las cinco categorías — `src/components/FilterBar.tsx`; "Gastronomía" deja 20 en Chromium
+- [x] Filtro de destino por ciudad o país — "Ica" deja 1 y "croatia" con Gastronomía deja 1, en Chromium
+- [x] Filtros y búsqueda en la URL con `useSearchParams` y `usePathname` — `src/hooks/useFilters.ts`; la URL cambia con cada filtro en Chromium
+- [x] Los inputs se prerrellenan al cargar una URL con filtros — abierto `?search=vela&category=adventure&destination=Croatia`: campos rellenos y 2 resultados
 
 ### Favoritos
 - [x] Corazón (toggle) en cada tarjeta — 100 tarjetas con `ExperienceCard`; probado marcar y desmarcar en Chromium
@@ -40,13 +42,13 @@ Marca `[x]` solo lo comprobado, y añade al final de la línea cómo se comprob�
 - [x] El corazón muestra si es favorito o no — relleno o contorno, y `aria-pressed` cambia; visto en captura
 
 ### Componentes y hooks
-- [ ] `ExperienceCard`, `SearchBar`, `FilterBar` y `Navbar`
-- [ ] `useEffect` en al menos un componente
-- [ ] Al menos un custom hook con la lógica de filtrado
+- [x] `ExperienceCard`, `SearchBar`, `FilterBar` y `Navbar` — los cuatro están en `src/components/` y se usan
+- [x] `useEffect` en al menos un componente — en `src/hooks/useSyncedInput.ts`, que usan `SearchBar` y `FilterBar`
+- [x] Al menos un custom hook con la lógica de filtrado — `src/hooks/useFilters.ts`
 
 ### UI y calidad
 - [ ] Responsiva (móvil y escritorio)
-- [ ] Mensaje "No se encontraron resultados"
+- [x] Mensaje "No se encontraron resultados" — buscado "zzzz" en Chromium
 - [ ] Navbar en todas las páginas, con enlace activo mediante `usePathname`
 - [ ] Sin librerías externas de estado
 

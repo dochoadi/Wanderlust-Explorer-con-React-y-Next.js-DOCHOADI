@@ -10,7 +10,35 @@ Plantilla para cada error (el asistente la rellena; tú revisas que la entiendes
 > - **Cómo se arregló:** el cambio y el archivo
 > - **Cómo sé que está arreglado:** la comprobación
 
-_Todavía no hay ninguno._
+### E-01 · Filtrar por "Ica" mostraba Costa Rica · 2026-12-31 · fase 4
+- **Qué vi:** al elegir Ica (Perú) salían también experiencias de Costa Rica y South Africa.
+- **Por qué pasaba:** se buscaba el texto en cualquier parte del destino, y "ica" está dentro de "Costa Rica".
+- **Cómo se arregló:** si el texto es justo una ciudad o un país, se exige que coincida entero; si no, basta con que lo contenga (`src/lib/filterExperiences.ts`).
+- **Cómo sé que está arreglado:** en Chromium, "Ica" deja 1 resultado y "rica" sigue encontrando Costa Rica.
+
+### E-02 · El campo podía conservar el texto tras limpiar · 2026-12-31 · fase 4
+- **Qué vi:** detectado al revisar el código: en Safari, "Limpiar filtros" podía vaciar la URL pero no el campo.
+- **Por qué pasaba:** el campo no se toca mientras tiene el foco, y Safari no se lo quita al pulsar un botón.
+- **Cómo se arregló:** el botón toma el foco al pulsarlo (`src/components/FilterBar.tsx`).
+- **Cómo sé que está arreglado:** simulado en Chromium un clic que no quita el foco: el campo se vacía. Falta probarlo en un iPhone real.
+
+### E-03 · Al filtrar desde abajo se veía el final de la lista · 2026-12-31 · fase 4
+- **Qué vi:** con la página bajada, al elegir una categoría solo se veían los últimos resultados.
+- **Por qué pasaba:** la lista se acortaba y el navegador se quedaba en el fondo de la página.
+- **Cómo se arregló:** al filtrar, la página vuelve al principio de los resultados (`src/components/Explorer.tsx`).
+- **Cómo sé que está arreglado:** en Chromium, bajando 6000 px y eligiendo Gastronomía, se ve la primera tarjeta.
+
+### E-04 · La barra fija tapaba media pantalla en horizontal · 2026-12-31 · fase 4
+- **Qué vi:** con el móvil tumbado, los filtros ocupaban 177 de 375 px.
+- **Por qué pasaba:** la barra se quedaba fija sin mirar la altura de la pantalla.
+- **Cómo se arregló:** solo se fija si la pantalla mide al menos 540 px de alto (`src/components/Explorer.tsx`).
+- **Cómo sé que está arreglado:** en Chromium, a 667x375 se va al bajar, y a 375x667 ocupa menos de un tercio.
+
+### E-05 · La barra fija podía tapar la tarjeta enfocada · 2026-12-31 · fase 4
+- **Qué vi:** al retroceder con el teclado, el corazón enfocado quedaba detrás de la barra.
+- **Por qué pasaba:** el navegador lleva el elemento al borde superior y no sabe que hay una barra encima.
+- **Cómo se arregló:** `scroll-mt-48` reserva ese hueco (`src/components/ExperienceCard.tsx`).
+- **Cómo sé que está arreglado:** en Chromium, 24 pasos hacia atrás con Mayús+Tab y ninguno queda tapado.
 
 ## Errores previsibles y su solución
 
