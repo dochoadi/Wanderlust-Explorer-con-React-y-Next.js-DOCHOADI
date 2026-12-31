@@ -5,13 +5,14 @@
 | Fecha | Fase | Qué se hizo | Cómo se comprobó | Commit |
 | --- | --- | --- | --- | --- |
 | 2026-12-31 | 0 · Preparación | Carpetas, Codespace, reglas, prompts y script de comprobación | Pasos delicados probados en una app mínima | `docs: preparar proyecto` |
+| 2026-12-31 | 1 · Crear el proyecto | Esqueleto de Next.js 16.5.3 en la raíz, permisos para Codespaces y picsum.photos en `next.config.ts`, idioma, título y descripción en `layout.tsx` | `npm run lint`, `npm run build` y `npx tsc --noEmit` sin errores. `localhost:3000` responde 200 con `lang="es"` y el título correcto. Una petición simulada desde `*.app.github.dev` da 200 y desde otro dominio, 403. `git diff` vacío en README, PROMPTS, docs y scripts antes de esta entrada. Las fotos de picsum se probarán en la fase 3 | `chore: crear proyecto Next.js` |
 
 ## Qué debes hacer (imágenes 1 y 2)
 
 Marca `[x]` solo lo comprobado, y añade al final de la línea cómo se comprobó.
 
 ### Setup y dataset
-- [ ] Proyecto creado con `create-next-app` (TypeScript, Tailwind, App Router)
+- [x] Proyecto creado con `create-next-app` (TypeScript, Tailwind, App Router) — `package.json`, `tsconfig.json` y `src/app/` existen, y `npm run build` termina sin errores
 - [ ] 100 experiencias en `src/data/experiences.ts`
 - [ ] `interface Experience` definida y usada en todo el proyecto
 - [ ] Sección `## Design References` en el README con 2-3 UIs reales
