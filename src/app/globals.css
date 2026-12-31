@@ -18,6 +18,8 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --font-sans: var(--font-bricolage);
+  /* Separa las piezas blancas de las fotos claras */
+  --shadow-badge: 0 0 0 1px rgb(18 40 63 / 0.12), 0 2px 6px rgb(18 40 63 / 0.3);
 }
 
 body {

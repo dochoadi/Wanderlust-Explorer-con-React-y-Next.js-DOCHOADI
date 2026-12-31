@@ -31,7 +31,7 @@ export function ExperienceCard({
             sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover"
           />
-          <span className="absolute top-3 left-3 rounded-full bg-surface px-3 py-1 text-sm font-medium">
+          <span className="absolute top-3 left-3 rounded-full bg-surface px-3 py-1 text-sm font-medium shadow-badge">
             {categoryLabels[category]}
           </span>
         </div>
@@ -56,7 +56,7 @@ export function ExperienceCard({
         aria-pressed={isFavorite}
         aria-label={`Guardar ${title} en favoritos`}
         onClick={() => onToggleFavorite(id)}
-        className="absolute top-2 right-2 flex size-11 cursor-pointer items-center justify-center rounded-full bg-surface text-accent"
+        className="absolute top-2 right-2 flex size-11 cursor-pointer items-center justify-center rounded-full bg-surface text-accent shadow-badge"
       >
         <svg
           aria-hidden="true"
