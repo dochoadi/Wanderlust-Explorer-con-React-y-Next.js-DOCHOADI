@@ -9,6 +9,39 @@ Revisión hecha fuera del Codespace: se descarga el commit de GitHub en una copi
 | 3 · Tarjetas y favoritos | `7d919e7` | ✅ y tipos ✅ | ✅ | ✅ |
 | 4 · Búsqueda y filtros | `e516045` | ✅ y tipos ✅ | ✅ | ✅ |
 | 5 · Resto de páginas | `3918335` | ✅ y tipos ✅ | ✅ | ✅ |
+| 6 · Diseño y accesibilidad | `abcd5e8` | ✅ y tipos ✅ | ✅ | ✅ |
+
+## Fase 6 · Diseño responsivo y accesibilidad
+
+Medido en las cinco páginas a 320, 375, 768 y 1280 px: 20 combinaciones.
+
+| Prueba | Resultado |
+| --- | --- |
+| Scroll horizontal | ✅ Ninguno en las 20 |
+| Enlaces, botones y campos de al menos 44 px | ✅ Todos |
+| Un solo `h1` visible por página | ✅ En las 20 |
+| Contraste del texto sobre su fondo | ✅ Mínimo 6,1 (se pide 4,5) |
+| Imágenes sin texto alternativo | ✅ 0 |
+| Campos y botones sin etiqueta | ✅ 0 |
+| Recorrido con teclado: 20 pulsaciones de Tab en Explorar | ✅ Orden lógico y foco siempre visible |
+| Marcar un favorito con Intro | ✅ |
+| Sin resultados: mensaje exacto, sugerencia y botón | ✅ El botón vacía el campo y vuelven las 100 |
+| La sugerencia es cierta: buscar `Rome` | ✅ 1 experiencia |
+| Migas de pan en móvil | ✅ Una línea, separadas de la foto |
+| Fases 4 y 5: enlace de ejemplo, Favoritos y Perfil | ✅ Siguen funcionando |
+
+Errores de JavaScript: ninguno.
+
+**Detalle en móvil, con las migas corregidas**
+![Detalle en móvil con las migas de pan en una línea](verificacion/fase6-movil-detalle.jpg)
+
+**Sin resultados, con sugerencia y botón**
+![Mensaje sin resultados con sugerencia y botón Limpiar filtros](verificacion/fase6-sin-resultados.jpg)
+
+**Tablet**
+![Explorador en tablet con dos columnas](verificacion/fase6-tablet.jpg)
+
+**Sin comprobar:** un móvil real y un lector de pantalla.
 
 ## Fase 5 · Resto de páginas
 
@@ -49,7 +82,7 @@ Errores de JavaScript: ninguno. En el código no hay `<a href>` internos, `any` 
 **Móvil: inicio y detalle**
 ![Portada en móvil](verificacion/fase5-movil-home.jpg) ![Detalle en móvil](verificacion/fase5-movil-det.jpg)
 
-**A mejorar en la fase 6:** en móvil, el título de las migas de pan salta de línea y queda pegado a la foto; y el mensaje de "No se encontraron resultados" deja la pantalla vacía, sin sugerir qué hacer.
+**Mejoras pedidas, corregidas en la fase 6 (`abcd5e8`):** en móvil, el título de las migas de pan salta de línea y queda pegado a la foto; y el mensaje de "No se encontraron resultados" deja la pantalla vacía, sin sugerir qué hacer.
 
 ## Fase 4 · Búsqueda y filtros
 
