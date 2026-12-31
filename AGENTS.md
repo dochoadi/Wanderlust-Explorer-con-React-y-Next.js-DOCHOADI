@@ -4,6 +4,7 @@ Proyecto educativo. Quien lo entrega tiene que poder explicarlo, así que prima 
 
 ## Forma de trabajar
 
+- Al empezar una fase, ejecuta `git pull --rebase --autostash`.
 - Haz solo la fase que se te pide. No adelantes fases.
 - Antes de programar, explica en 3-5 frases y en español sencillo qué vas a hacer y por qué.
 - Al terminar: ejecuta las comprobaciones de la fase, añade una entrada en `docs/LOG.md` y explica el resultado en lenguaje coloquial.

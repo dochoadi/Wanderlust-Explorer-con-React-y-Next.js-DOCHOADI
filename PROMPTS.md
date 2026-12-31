@@ -7,7 +7,7 @@ Son 9 fases. En cada una copias el prompt en Claude y él hace el resto: ejecuta
 1. En el repositorio: **Code → Codespaces → Create codespace on main**.
 2. Espera a que termine de prepararse.
 3. Abre Claude con su icono en la barra lateral (la extensión ya viene instalada) e inicia sesión la primera vez.
-4. Pega el prompt de la fase 1.
+4. Pega el prompt de la fase 1. También vale escribir: `Haz la fase 1 de PROMPTS.md`.
 
 Claude lee solo las reglas del proyecto (`CLAUDE.md` apunta a `AGENTS.md`), por eso los prompts son cortos.
 
@@ -57,15 +57,14 @@ Cierra la fase con el commit "chore: crear proyecto Next.js".
 
 ---
 
-## Fase 2 · Datos, tipos y referencias de diseño
+## Fase 2 · Datos y tipos
 
 **Qué pasa aquí:** se crea el "catálogo" de 100 experiencias y la ficha que dice qué datos tiene cada una. Si a una le falta el precio, TypeScript avisa.
 
-**Antes de lanzarlo**, dedica diez minutos a mirar estas webs y fíjate en qué te gusta. Claude te lo preguntará con opciones para elegir:
-[Airbnb Experiences](https://www.airbnb.com/experiences) · [GetYourGuide](https://www.getyourguide.com) · [Viator](https://www.viator.com)
+Las referencias de diseño ya están en el [README](README.md#design-references). Léelas y cambia lo que no compartas: el instructor puede preguntarte por ellas.
 
 ```text
-Haz solo la fase 2: tipos, dataset y referencias de diseño.
+Haz solo la fase 2: tipos y dataset.
 
 1. src/types/experience.ts:
    - CATEGORIES, constante "as const" con Adventure, Culture, Food, Wellness, Nature
@@ -79,17 +78,13 @@ Haz solo la fase 2: tipos, dataset y referencias de diseño.
    - rating entre 3.8 y 5; precios variados en euros
    - imageUrl: https://picsum.photos/seed/wanderlust-ID/800/600, cambiando ID por su id
    - importa el tipo con "import type"
-3. Referencias de diseño. Pregúntame, con opciones para elegir, qué me gusta de cada una de estas webs (o si quiero cambiar alguna). Espera mi respuesta y no la inventes:
-   - Airbnb Experiences (https://www.airbnb.com/experiences)
-   - GetYourGuide (https://www.getyourguide.com)
-   - Viator (https://www.viator.com)
-   Con mis respuestas, completa "## Design References" en README.md: enlace e idea que tomamos de cada una.
+3. La sección "## Design References" de README.md ya está escrita: no la cambies. Marca su casilla en docs/LOG.md.
 4. Borra los .gitkeep de las carpetas que ya tengan archivos.
 5. Ejecuta node scripts/check.mjs y npx tsc --noEmit.
 
 Actualiza docs/LOG.md y explícame qué es una interface con un ejemplo de la vida real.
 
-Cierra la fase con el commit "feat: añadir dataset, tipos y referencias".
+Cierra la fase con el commit "feat: añadir dataset y tipos".
 ```
 
 **Compruébalo tú:** Claude te enseña el resultado `OK dataset`. El aviso `MODULE_TYPELESS_PACKAGE_JSON` es normal.
@@ -107,11 +102,13 @@ Usa la skill frontend-design, respetando AGENTS.md y las Design References del R
 1. src/hooks/useFavorites.tsx: FavoritesProvider con un único useState<string[]> de IDs, y el hook useFavorites que devuelve { favoriteIds, toggleFavorite }. Sigue la decisión 6 de AGENTS.md.
 2. src/components/Navbar.tsx: enlaces a Inicio, Explorar, Favoritos y Perfil con <Link>. Marca el activo con usePathname y aria-current="page". "Explorar" también queda activo dentro de /experiences/[id]; "Inicio" solo en "/".
 3. src/components/ExperienceCard.tsx: recibe experience, isFavorite y onToggleFavorite como props. Muestra imagen (next/image), categoría, título, destino, precio y rating.
+   - Diseño: foto protagonista 4:3 con esquinas redondeadas; etiqueta de categoría arriba a la izquierda y corazón en un círculo blanco de 44 px arriba a la derecha; debajo, destino en pequeño y título en negrita (máximo 2 líneas); al pie, rating a la izquierda y precio en negrita a la derecha, alineados entre tarjetas de la misma fila
+   - Sin avisos de urgencia, precios tachados ni número de reseñas: no tenemos esos datos
    - El corazón es un <button> con aria-pressed y aria-label; relleno si es favorito y solo contorno si no
    - El botón no va dentro del enlace: pulsar el corazón no debe abrir el detalle
 4. src/components/ExperienceGrid.tsx: cuadrícula que recibe experiences, favoriteIds y onToggleFavorite, y pinta las tarjetas. 1 columna en móvil, 2 en tablet, 3-4 en escritorio.
 5. Monta FavoritesProvider y Navbar en src/app/layout.tsx.
-6. Define en globals.css una paleta coherente con las Design References: fondo claro, un color de acento y texto con buen contraste. Quita el modo oscuro automático de la plantilla.
+6. Define en globals.css una paleta coherente con las Design References: fondo claro, un único color de acento propio (ni el rojo de Airbnb, ni el naranja de GetYourGuide, ni el verde de Viator) y texto con buen contraste. Quita el modo oscuro automático de la plantilla.
 7. src/app/experiences/page.tsx, versión provisional: las 100 tarjetas, sin filtros, para poder probar.
 8. Ejecuta npm run lint y npm run build.
 
@@ -143,7 +140,8 @@ Haz solo la fase 4: búsqueda y filtros con la URL como fuente de verdad. Sigue 
    - useEffect con dependencia [value]: si el input no tiene el foco, copia value en el input. Así se actualiza con "Limpiar filtros" sin perder letras mientras escribes
 4. src/components/FilterBar.tsx: botones para "Todas" y las cinco categorías (con aria-pressed y etiqueta en español; en la URL va el valor en inglés y minúsculas), un campo de destino con <input list> y <datalist> con ciudades y países, y "Limpiar filtros".
    - El campo de destino sincroniza su valor igual que SearchBar. Reutiliza, no dupliques el código
-5. src/components/Explorer.tsx: une todo, muestra el número de resultados y, si no hay ninguno, el texto exacto "No se encontraron resultados".
+   - Diseño: buscador en forma de píldora con icono de lupa; categorías en botones redondeados en una fila que en móvil se desliza en horizontal; el seleccionado se distingue claramente
+5. src/components/Explorer.tsx: une todo, deja buscador y filtros fijos arriba al bajar (en móvil, sin tapar más de un tercio de la pantalla), muestra el número de resultados encima de las tarjetas y, si no hay ninguno, el texto exacto "No se encontraron resultados".
 6. src/app/experiences/page.tsx: Explorer dentro de <Suspense>.
 7. Ejecuta node scripts/check.mjs, npm run lint y npm run build.
 8. Usa la skill code-review sobre los cambios de esta fase, corrige los errores reales que encuentre y repite el punto 7.
@@ -171,7 +169,7 @@ Usa la skill frontend-design, respetando AGENTS.md y las Design References del R
 
 1. src/app/page.tsx: hero con título, una frase, y un <Link> con aspecto de botón a /experiences.
 2. src/app/experiences/[id]/page.tsx: componente de servidor con generateStaticParams y await params. Busca la experiencia por id; si no existe, notFound(). Pásala como prop a ExperienceDetail.
-3. src/components/ExperienceDetail.tsx: componente de cliente con toda la información, el corazón y un enlace para volver a /experiences.
+3. src/components/ExperienceDetail.tsx: componente de cliente con toda la información, el corazón y migas de pan (Inicio / Explorar / título) para volver.
    - useEffect con dependencia [experience.title] que cambia document.title y, al salir, restaura el anterior
 4. Si el corazón se repite entre la tarjeta y el detalle, extrae FavoriteButton.
 5. src/app/favorites/page.tsx: solo las experiencias favoritas, con ExperienceGrid. Si no hay, un mensaje y un enlace a /experiences.
