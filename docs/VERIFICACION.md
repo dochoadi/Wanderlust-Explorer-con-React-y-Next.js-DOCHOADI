@@ -10,6 +10,46 @@ Revisión hecha fuera del Codespace: se descarga el commit de GitHub en una copi
 | 4 · Búsqueda y filtros | `e516045` | ✅ y tipos ✅ | ✅ | ✅ |
 | 5 · Resto de páginas | `3918335` | ✅ y tipos ✅ | ✅ | ✅ |
 | 6 · Diseño y accesibilidad | `abcd5e8` | ✅ y tipos ✅ | ✅ | ✅ |
+| 7 · Auditoría | `ad6e365` | ✅ y tipos ✅ | ✅ | ✅ |
+
+## Fase 7 · Auditoría
+
+### Los fallos importantes
+
+Los tres se reprodujeron antes del arreglo, en `abcd5e8`, y se volvieron a probar después.
+
+| Fallo | Antes | Después |
+| --- | --- | --- |
+| Texto enorme en el buscador (50.000 letras) | Pantalla de error en inglés | ✅ "No se encontraron resultados" |
+| Enlace con 8.000 letras, en búsqueda y en destino | No se probó | ✅ Se recorta a 100 y la página funciona |
+| Buscar `travesia` | 0 | ✅ 1, igual que `travesía` y `TRAVESÍA` |
+| Destino `Medellin` | 0 | ✅ 1, igual que `Medellín` |
+| Volver atrás con el cursor en el buscador | Campo vacío con 2 resultados de "vela" | ✅ Al salir del campo aparece "vela" |
+| Lo mismo en el campo de destino | No se probó | ✅ Aparece "Croatia" |
+| Escribir rápido y salir del campo enseguida | No se probó | ✅ No se pierden letras |
+
+![Buscar travesia sin tilde encuentra la travesía en vela](verificacion/fase7-sin-tildes.jpg)
+
+### Los 12 criterios, comprobados por separado
+
+| # | Criterio | Resultado | Cómo se comprobó aquí |
+| --- | --- | --- | --- |
+| 1 | 5 páginas sin recargas | ✅ | Recorrido por las cinco: 0 recargas |
+| 2 | Búsqueda por título con regex | ✅ | Código leído; mayúsculas, tildes y `(` probados |
+| 3 | Filtros solos y combinados | ✅ | 7 combinaciones comparadas con un cálculo aparte |
+| 4 | Filtros en la URL | ✅ | Fase 4: la URL cambia con cada filtro. Código sin cambios en la escritura |
+| 5 | Inputs prerrellenados y resultados filtrados | ✅ | Las 7 combinaciones abiertas por URL |
+| 6 | `useEffect` correcto | ✅ | Dos efectos con sus dependencias, lint sin avisos y 0 cambios en la ficha durante 2,5 s en reposo |
+| 7 | Favoritos con `useState` y props | ✅ | Código leído; 3 marcados, 3 en Favoritos, 2 en Perfil al quitar uno |
+| 8 | Custom hook con lógica | ✅ | `useFilters` lee la URL, filtra y escribe en ella |
+| 9 | Componentes divididos | ✅ | Código leído; ningún archivo contiene toda la app |
+| 10 | Tipos consistentes | ✅ | `tsc` sin errores, sin `any`, `Experience` definida una vez |
+| 11 | Responsiva y coherente | ✅ | Fase 6, y las cinco páginas de nuevo a 375 px |
+| 12 | Referencias de diseño en el README | ✅ | Tres webs con enlace e idea aplicada |
+
+Errores de JavaScript: ninguno.
+
+**Sin comprobar:** un móvil real, Safari y un lector de pantalla. Los dos límites conocidos están en [ERRORES.md](ERRORES.md#límites-conocidos).
 
 ## Fase 6 · Diseño responsivo y accesibilidad
 
