@@ -79,6 +79,6 @@ Se rellena en la fase 7. Estado: ✅ cumple, ❌ no cumple.
 
 ## Entrega
 
-- [ ] Todo commiteado y subido a GitHub
+- [x] Todo commiteado y subido a GitHub — `git status` limpio y `main` igual que `origin/main`; portada abierta en GitHub con Chromium: 14 imágenes cargadas, 2 diagramas y 4 desplegables propios
 - [ ] URL del repositorio compartida con el instructor
 - [ ] (Opcional) App desplegada y URL en la descripción del repositorio
