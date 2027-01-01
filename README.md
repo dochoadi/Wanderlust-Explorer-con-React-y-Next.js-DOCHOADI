@@ -78,7 +78,7 @@ Las ciudades y los países van en inglés: `Rome`, no `Roma`.
 **Los filtros.** La dirección de la página es el único sitio donde se guardan.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Escribes o eliges un filtro"] --> B["useFilters cambia la URL"]
   B --> C["URL: ?search=vela"]
   L["Abres un enlace con filtros"] --> C
@@ -90,7 +90,7 @@ flowchart LR
 **Los favoritos.** Hay una sola lista para toda la app, y las tarjetas la reciben como props.
 
 ```mermaid
-flowchart LR
+flowchart TD
   P["FavoritesProvider: useState con los IDs"] -->|useFavorites| V["Explorar y Favoritos"]
   P -->|useFavorites| D["Detalle: su propio corazón"]
   P -->|useFavorites| R["Perfil: cuenta los guardados"]

@@ -12,6 +12,44 @@ Revisión hecha fuera del Codespace: se descarga el commit de GitHub en una copi
 | 6 · Diseño y accesibilidad | `abcd5e8` | ✅ y tipos ✅ | ✅ | ✅ |
 | 7 · Auditoría | `ad6e365` | ✅ y tipos ✅ | ✅ | ✅ |
 | 8 · Resumen | `d6650ee`, `e8c0ee0` | Sin cambios de código | No aplica | ✅ |
+| 9 · Fotos reales | `8664ddd` | ✅ y tipos ✅ | ✅ | ✅ |
+| 10 · README de portada | `5be81f7` | ✅ y tipos ✅ | ✅ | ✅ |
+
+## Fase 10 · README de portada
+
+Comprobado en la página del repositorio en GitHub, no solo en el archivo.
+
+| Prueba | Resultado |
+| --- | --- |
+| Imágenes del README | ✅ 14 cargadas, ninguna rota |
+| Enlaces del índice y a otros archivos | ✅ Ninguno roto |
+| GIF | ✅ 12 segundos: buscar "vela", marcar un corazón y abrir Favoritos |
+| Los 3 ejemplos de "Pruébalo" | ✅ 2, 2 y 0 resultados, como dice el texto |
+| `## Design References` | ✅ Título exacto y tres webs |
+| Diagramas | Se dibujaban enteros, pero los botones de zoom de GitHub tapaban la última caja. Se pusieron en vertical |
+
+![Portada del README en GitHub](verificacion/fase10-readme.jpg)
+
+![Diagramas del README en GitHub](verificacion/fase10-diagramas.jpg)
+
+## Fase 9 · Fotos reales
+
+| Prueba | Resultado |
+| --- | --- |
+| Fotos | ✅ 100 archivos distintos, 19 MB, ninguno de Picsum |
+| Miradas una a una, con su título al lado | ✅ Encajan con el lugar o la actividad. Sin marcas de agua |
+| Autor y licencia de las 100, comparados con Wikimedia | ✅ Coinciden |
+| Crédito en las 100 fichas | ✅ |
+| Explorador completo | ✅ 100 tarjetas, 0 fotos rotas, nada se carga de otra web |
+| Favoritos y Perfil | ✅ 3 marcados, 3 en las dos páginas |
+| Las cinco páginas a 375 px | ✅ Sin desbordes |
+| Errores de JavaScript | ✅ Ninguno |
+
+**Las menos precisas:** en la 2 no se ve ningún kayak; en la 9, ninguna tirolina; en la 15 hay camellos y no quads; en la 65 no se ve el monte Fuji. Muestran bien el lugar o el ambiente, así que se dejan.
+
+![Explorador con las fotos reales](verificacion/fase9-explorar.jpg)
+
+![Ficha con el crédito de la foto](verificacion/fase9-detalle.jpg)
 
 ## Fase 8 · Resumen
 
