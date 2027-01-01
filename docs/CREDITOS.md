@@ -4,7 +4,7 @@ Las fotos vienen de [Wikimedia Commons](https://commons.wikimedia.org/). Son gra
 
 Se usa la versión de 960 píxeles de ancho que prepara Commons, sin retocarla. La app recorta los bordes para encajarla en la tarjeta.
 
-Fotos reales: 61 de 100.
+Fotos reales: 78 de 100.
 
 | Experiencia | Foto | Autor | Licencia | Enlace |
 | --- | --- | --- | --- | --- |
@@ -65,8 +65,25 @@ Fotos reales: 61 de 100.
 | 55 · Especias y curris en Old Delhi | Indian yellow and orange spices | Jaime Escribá | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Indian_yellow_and_orange_spices.jpg>) |
 | 56 · Cena de meze en una terraza griega | Clean Monday Festive Table | Christin568 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Clean_Monday_Festive_Table.jpg>) |
 | 57 · Barbacoa coreana y mercado nocturno | Gfp-korean-bbq | Yinan Chen | dominio público | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Gfp-korean-bbq.jpg>) |
+| 58 · Café de finca, de la planta a la taza | Coffee berries in Hacienda Guayabal, Colombia | Bernard Gagnon | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Coffee_berries_in_Hacienda_Guayabal,_Colombia.jpg>) |
+| 59 · Ostras y vino blanco en la península de Pelješac | Muschelzucht in Ston | Modzzak | dominio público | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Muschelzucht_in_Ston.JPG>) |
+| 60 · Brunch de mercado con chef local | Fruit shop in South Melbourne Market November 2026 | Nick-D | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Fruit_shop_in_South_Melbourne_Market_November_2026.jpg>) |
+| 61 · Yoga al amanecer entre arrozales | Tegallalang Rice Terraces Bali 1 | Philip Nalangan | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Tegallalang_Rice_Terraces_Bali_1.jpg>) |
 | 62 · Baño termal en aguas geotermales | Blue Lagoon (13980112093) (2) | Tiffany Bailey from New Orleans, USA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Blue_Lagoon_(13980112093)_(2).jpg>) |
 | 64 · Tarde de baños en un palacio termal | Budapest Széchenyi-Bad Außenbecken 11 | Zairon | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Budapest_Sz%C3%A9chenyi-Bad_Au%C3%9Fenbecken_11.JPG>) |
+| 67 · Sauna finlandesa y chapuzón en el Báltico | Allas Sea Pool 2 | kallerna | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Allas_Sea_Pool_2.jpg>) |
+| 68 · Retiro de meditación junto al Ganges | Morning Yoga class at Parmarth Niketan, Muni Ki Reti, Rishikesh | Ken Wieland from Philadelphia, USA | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Morning_Yoga_class_at_Parmarth_Niketan,_Muni_Ki_Reti,_Rishikesh.jpg>) |
+| 69 · Tratamiento ayurvédico personalizado | Ayurvedic herbs 02 | Vis M | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Ayurvedic_herbs_02.jpg>) |
+| 70 · Pilates frente al mar en la Barceloneta | 094 Platja de la Barceloneta, al fons l'Hotel Vela | Enfo | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:094_Platja_de_la_Barceloneta,_al_fons_l%27Hotel_Vela.JPG>) |
+| 71 · Flotación y barro en el mar Muerto | 2022-11-15 10-02-43 JO day3 Dead Sea JH (52594775449) | Jan Helebrant | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:2022-11-15_10-02-43_JO_day3_Dead_Sea_JH_(52594775449).jpg>) |
+| 73 · Fin de semana de yoga en una masía | Mas de Torrent - panoramio | Santi Garcia | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Mas_de_Torrent_-_panoramio.jpg>) |
+| 74 · Circuito de aguas entre montañas nevadas | Leukerbad - panoramio - Fulvio Barudoni (2) | Fulvio Barudoni | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Leukerbad_-_panoramio_-_Fulvio_Barudoni_(2).jpg>) |
+| 75 · Temazcal y limpieza con hierbas | LaChonita22 | AlejandroLinaresGarcia | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:LaChonita22.JPG>) |
+| 76 · Taller de respiración en la costa atlántica | Praia norte Ericeira | LFSM79 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Praia_norte_Ericeira.jpg>) |
+| 77 · Aguas termales al pie del volcán Arenal | Tabacón - panoramio (1) | kajikawa | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Tabac%C3%B3n_-_panoramio_(1).jpg>) |
+| 78 · Sesión de cuencos tibetanos | Singing Bowl | Swarnima Shrestha | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Singing_Bowl.jpg>) |
+| 79 · Vinoterapia entre viñedos toscanos | Vineyard in Montepulciano | Drew Cuddy | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Vineyard_in_Montepulciano.jpg>) |
+| 80 · Taichí matinal en el parque | 20200110 Temple of Heaven workout area-1 | Balon Greyjoy | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:20200110_Temple_of_Heaven_workout_area-1.jpg>) |
 | 81 · Safari al amanecer en el Serengeti | 042 Masai giraffe in the Serengeti National Park Photo by Giles Laurent | Giles Laurent | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:042_Masai_giraffe_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg>) |
 | 96 · Globo aerostático sobre Capadocia | Air Balloons and Rock Sites of Cappadocia at sunrise | Rumeysaraz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Air_Balloons_and_Rock_Sites_of_Cappadocia_at_sunrise.jpg>) |
 
@@ -74,27 +91,10 @@ Fotos reales: 61 de 100.
 
 Usan una imagen de ejemplo de Picsum, que no corresponde al lugar:
 
-- 58 · Café de finca, de la planta a la taza
-- 59 · Ostras y vino blanco en la península de Pelješac
-- 60 · Brunch de mercado con chef local
-- 61 · Yoga al amanecer entre arrozales
 - 63 · Ritual de hammam y masaje con argán
 - 65 · Onsen con vistas al monte Fuji
 - 66 · Masaje tailandés tradicional
-- 67 · Sauna finlandesa y chapuzón en el Báltico
-- 68 · Retiro de meditación junto al Ganges
-- 69 · Tratamiento ayurvédico personalizado
-- 70 · Pilates frente al mar en la Barceloneta
-- 71 · Flotación y barro en el mar Muerto
 - 72 · Baño de bosque guiado
-- 73 · Fin de semana de yoga en una masía
-- 74 · Circuito de aguas entre montañas nevadas
-- 75 · Temazcal y limpieza con hierbas
-- 76 · Taller de respiración en la costa atlántica
-- 77 · Aguas termales al pie del volcán Arenal
-- 78 · Sesión de cuencos tibetanos
-- 79 · Vinoterapia entre viñedos toscanos
-- 80 · Taichí matinal en el parque
 - 82 · En busca de la aurora boreal
 - 83 · Avistamiento de ballenas jorobadas
 - 84 · Senderismo entre lagos y cascadas de Plitvice
