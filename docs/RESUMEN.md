@@ -8,7 +8,7 @@ Es una web para curiosear viajes. Tiene 100 experiencias repartidas por el mundo
 
 - **Inicio** (`/`): la portada. Un título grande, una frase, un botón que lleva al explorador y tres fotos de experiencias (en el móvil, una).
 - **Explorar** (`/experiences`): el catálogo. Arriba están el buscador, las categorías y el destino, que se quedan a la vista al bajar. Debajo, cuántas experiencias hay y sus tarjetas. Si no hay ninguna, sale "No se encontraron resultados", con una sugerencia y un botón para limpiar los filtros.
-- **Detalle** (`/experiences/1`, `/experiences/2`...): la ficha completa de una experiencia, con su corazón y un camino para volver ("Inicio / Explorar").
+- **Detalle** (`/experiences/1`, `/experiences/2`...): la ficha completa de una experiencia, con su corazón, el autor de la foto y un camino para volver ("Inicio / Explorar").
 - **Favoritos** (`/favorites`): solo las que has marcado. Si no hay ninguna, te invita a explorar.
 - **Perfil** (`/profile`): Lucía Romero, una usuaria inventada, y cuántas experiencias llevas guardadas.
 
@@ -50,6 +50,10 @@ Si abres un enlace que ya lleva los filtros, empieza en el paso 3. Por eso los c
 
 Favoritos y Perfil miran esa misma lista. Por eso siempre coinciden.
 
+## De dónde salen las fotos
+
+Las 100 vienen de Wikimedia Commons, el almacén de fotos de Wikipedia, y están guardadas en el proyecto. Casi todas llevan una licencia **Creative Commons**: es una nota que deja el autor y que dice "puedes usar mi foto gratis, pero di que es mía". Por eso debajo de la foto de cada ficha pone quién la hizo. No citarlo sería incumplir el trato. La lista completa está en [CREDITOS.md](CREDITOS.md).
+
 ## Qué problemas hubo
 
 Están todos en [ERRORES.md](ERRORES.md). Estos son los que más enseñan:
@@ -65,7 +69,7 @@ Están todos en [ERRORES.md](ERRORES.md). Estos son los que más enseñan:
 - **No recuerda los favoritos al recargar.** Viven en `useState`, y el enunciado deja fuera guardarlos.
 - **No tiene usuarios ni inicio de sesión.** Lucía es inventada: el enunciado pide un usuario simulado.
 - **No permite reservar ni pagar.** Es un proyecto para practicar React y Next.js, y las experiencias también son inventadas.
-- **Las fotos no corresponden a cada experiencia.** De momento son fotos al azar de Picsum.
+- **Las fotos no son de las experiencias exactas.** Son fotos reales de Wikimedia Commons que muestran el lugar o la actividad. Algunas, como las de comida, se hicieron en otro sitio.
 - **No traduce los destinos.** Las ciudades y los países van en inglés: hay que escribir `Rome`, no `Roma`.
 - **Desde la ficha, "Explorar" no recupera tu búsqueda.** Lleva al catálogo completo. El botón Atrás del navegador sí la conserva.
 

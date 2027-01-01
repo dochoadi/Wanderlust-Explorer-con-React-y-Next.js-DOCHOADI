@@ -2,9 +2,9 @@
 
 Las fotos vienen de [Wikimedia Commons](https://commons.wikimedia.org/). Son gratuitas, pero casi todas piden citar al autor. En la app, el crédito aparece debajo de la foto de cada experiencia.
 
-Se usa la versión de 960 píxeles de ancho que prepara Commons, sin retocarla. La app recorta los bordes para encajarla en la tarjeta.
+Se usa la versión de 960 píxeles de ancho que prepara Commons, sin retocarla. La app recorta los bordes para encajarla en la tarjeta. Muestran el lugar o la actividad; en algunas, como las de comida, la foto se hizo en otro sitio.
 
-Fotos reales: 78 de 100.
+Fotos reales: 100 de 100.
 
 | Experiencia | Foto | Autor | Licencia | Enlace |
 | --- | --- | --- | --- | --- |
@@ -70,12 +70,16 @@ Fotos reales: 78 de 100.
 | 60 · Brunch de mercado con chef local | Fruit shop in South Melbourne Market November 2026 | Nick-D | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Fruit_shop_in_South_Melbourne_Market_November_2026.jpg>) |
 | 61 · Yoga al amanecer entre arrozales | Tegallalang Rice Terraces Bali 1 | Philip Nalangan | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Tegallalang_Rice_Terraces_Bali_1.jpg>) |
 | 62 · Baño termal en aguas geotermales | Blue Lagoon (13980112093) (2) | Tiffany Bailey from New Orleans, USA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Blue_Lagoon_(13980112093)_(2).jpg>) |
+| 63 · Ritual de hammam y masaje con argán | Hammam in Bahia Palace 1279 | C messier | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Hammam_in_Bahia_Palace_1279.jpg>) |
 | 64 · Tarde de baños en un palacio termal | Budapest Széchenyi-Bad Außenbecken 11 | Zairon | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Budapest_Sz%C3%A9chenyi-Bad_Au%C3%9Fenbecken_11.JPG>) |
+| 65 · Onsen con vistas al monte Fuji | 婦人露天風呂 | 由井秀文 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:%E5%A9%A6%E4%BA%BA%E9%9C%B2%E5%A4%A9%E9%A2%A8%E5%91%82.jpg>) |
+| 66 · Masaje tailandés tradicional | Temple Wat Pho 22 | Welcome to Thailand | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Temple_Wat_Pho_22.jpg>) |
 | 67 · Sauna finlandesa y chapuzón en el Báltico | Allas Sea Pool 2 | kallerna | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Allas_Sea_Pool_2.jpg>) |
 | 68 · Retiro de meditación junto al Ganges | Morning Yoga class at Parmarth Niketan, Muni Ki Reti, Rishikesh | Ken Wieland from Philadelphia, USA | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Morning_Yoga_class_at_Parmarth_Niketan,_Muni_Ki_Reti,_Rishikesh.jpg>) |
 | 69 · Tratamiento ayurvédico personalizado | Ayurvedic herbs 02 | Vis M | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Ayurvedic_herbs_02.jpg>) |
 | 70 · Pilates frente al mar en la Barceloneta | 094 Platja de la Barceloneta, al fons l'Hotel Vela | Enfo | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:094_Platja_de_la_Barceloneta,_al_fons_l%27Hotel_Vela.JPG>) |
 | 71 · Flotación y barro en el mar Muerto | 2022-11-15 10-02-43 JO day3 Dead Sea JH (52594775449) | Jan Helebrant | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:2022-11-15_10-02-43_JO_day3_Dead_Sea_JH_(52594775449).jpg>) |
+| 72 · Baño de bosque guiado | Shiratani Unsui Gorge 01 | Σ64 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Shiratani_Unsui_Gorge_01.jpg>) |
 | 73 · Fin de semana de yoga en una masía | Mas de Torrent - panoramio | Santi Garcia | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Mas_de_Torrent_-_panoramio.jpg>) |
 | 74 · Circuito de aguas entre montañas nevadas | Leukerbad - panoramio - Fulvio Barudoni (2) | Fulvio Barudoni | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Leukerbad_-_panoramio_-_Fulvio_Barudoni_(2).jpg>) |
 | 75 · Temazcal y limpieza con hierbas | LaChonita22 | AlejandroLinaresGarcia | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:LaChonita22.JPG>) |
@@ -85,31 +89,22 @@ Fotos reales: 78 de 100.
 | 79 · Vinoterapia entre viñedos toscanos | Vineyard in Montepulciano | Drew Cuddy | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Vineyard_in_Montepulciano.jpg>) |
 | 80 · Taichí matinal en el parque | 20200110 Temple of Heaven workout area-1 | Balon Greyjoy | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:20200110_Temple_of_Heaven_workout_area-1.jpg>) |
 | 81 · Safari al amanecer en el Serengeti | 042 Masai giraffe in the Serengeti National Park Photo by Giles Laurent | Giles Laurent | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:042_Masai_giraffe_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg>) |
+| 82 · En busca de la aurora boreal | Aurora Borealis Tromsø Norway | Andi Gentsch | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Aurora_Borealis_Troms%C3%B8_Norway.jpg>) |
+| 83 · Avistamiento de ballenas jorobadas | 026b Humpback whale jump and splash Photo by Giles Laurent | Giles Laurent | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:026b_Humpback_whale_jump_and_splash_Photo_by_Giles_Laurent.jpg>) |
+| 84 · Senderismo entre lagos y cascadas de Plitvice | Plitvice Lakes1 | Tesla Delacroix | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Plitvice_Lakes1.jpg>) |
+| 85 · Snorkel en la Gran Barrera de Coral | Reef Snorkelling on the Great Barrier Reef | Queensland (Wikivoyage) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Reef_Snorkelling_on_the_Great_Barrier_Reef.jpg>) |
+| 86 · Paseo en canoa por la selva amazónica | Igapó no Rio Negro com Vitórias-Régias | José Renato Venâncio Resende | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Igap%C3%B3_no_Rio_Negro_com_Vit%C3%B3rias-R%C3%A9gias.jpg>) |
+| 87 · Caminata a la base de las Torres del Paine | A view towards Torres Del Paine | Winky from Oxford, UK | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:A_view_towards_Torres_Del_Paine.jpg>) |
+| 88 · Desove de tortugas en Tortuguero | Green Sea Turtle nesting at sunrise | GretelW | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Green_Sea_Turtle_nesting_at_sunrise.jpg>) |
+| 89 · Crucero por el fiordo de Milford | Cruise on Milford sound (5795482831) | Murray Foubister | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Cruise_on_Milford_sound_(5795482831).jpg>) |
+| 90 · Observación de estrellas en Atacama | Dark skies above the Atacama (dsc 46921001-cc) | Carlos A. Durán/ESO | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Dark_skies_above_the_Atacama_(dsc_46921001-cc).jpg>) |
+| 91 · Encuentro con pingüinos en Boulders Beach | African Penguins (28788045947) | Chris Koerner from St. Louis, USA | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:African_Penguins_(28788045947).jpg>) |
+| 92 · Trekking para ver gorilas de montaña | Mountain gorilla (Gorilla beringei beringei) in Bwindi Impenetrable 06 | Thomas Fuhrmann | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Mountain_gorilla_(Gorilla_beringei_beringei)_in_Bwindi_Impenetrable_06.jpg>) |
+| 93 · Ruta por los acantilados de Moher | Aillte an Mhothair - Cliffs of Moher (agost 2011) - panoramio | EliziR | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Aillte_an_Mhothair_-_Cliffs_of_Moher_(agost_2011)_-_panoramio.jpg>) |
+| 94 · Lago Louise y bosques de las Rocosas | Banff National Park (AB, Canada), Lake Louise -- 2022 -- 2197 | Dietmar Rabich | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Banff_National_Park_(AB,_Canada),_Lake_Louise_--_2022_--_2197.jpg>) |
+| 95 · Fauna única de las islas Galápagos | Blue-footed booby 01 | Bernard Gagnon | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Blue-footed_booby_01.jpg>) |
 | 96 · Globo aerostático sobre Capadocia | Air Balloons and Rock Sites of Cappadocia at sunrise | Rumeysaraz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Air_Balloons_and_Rock_Sites_of_Cappadocia_at_sunrise.jpg>) |
-
-## Sin foto real
-
-Usan una imagen de ejemplo de Picsum, que no corresponde al lugar:
-
-- 63 · Ritual de hammam y masaje con argán
-- 65 · Onsen con vistas al monte Fuji
-- 66 · Masaje tailandés tradicional
-- 72 · Baño de bosque guiado
-- 82 · En busca de la aurora boreal
-- 83 · Avistamiento de ballenas jorobadas
-- 84 · Senderismo entre lagos y cascadas de Plitvice
-- 85 · Snorkel en la Gran Barrera de Coral
-- 86 · Paseo en canoa por la selva amazónica
-- 87 · Caminata a la base de las Torres del Paine
-- 88 · Desove de tortugas en Tortuguero
-- 89 · Crucero por el fiordo de Milford
-- 90 · Observación de estrellas en Atacama
-- 91 · Encuentro con pingüinos en Boulders Beach
-- 92 · Trekking para ver gorilas de montaña
-- 93 · Ruta por los acantilados de Moher
-- 94 · Lago Louise y bosques de las Rocosas
-- 95 · Fauna única de las islas Galápagos
-- 97 · Lémures y baobabs al atardecer
-- 98 · Levadas y bosque de laurisilva
-- 99 · Paseo en barca entre los karsts de Tam Coc
-- 100 · Lagos de Bled y Bohinj en un día
+| 97 · Lémures y baobabs al atardecer | Allée des baobabs Madagascar | Aeroceanaute | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:All%C3%A9e_des_baobabs_Madagascar.jpg>) |
+| 98 · Levadas y bosque de laurisilva | 25 Fontes, Madeira - Nov 2010 | Alexander Baxevanis | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:25_Fontes,_Madeira_-_Nov_2010.jpg>) |
+| 99 · Paseo en barca entre los karsts de Tam Coc | Barques à Tam Coc (3) | Ji-Elle | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Barques_%C3%A0_Tam_Coc_(3).jpg>) |
+| 100 · Lagos de Bled y Bohinj en un día | Bled (Slovenia) (54012873423) | Jose A. | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Bled_(Slovenia)_(54012873423).jpg>) |

@@ -94,6 +94,12 @@ Plantilla para cada error (el asistente la rellena; tú revisas que la entiendes
 - **Cómo se arregló:** corregido en E-02.
 - **Cómo sé que está arreglado:** `handleClear` está en `src/components/Explorer.tsx`.
 
+### E-15 · Wikimedia Commons rechazaba las peticiones · 2027-01-01 · fase 9
+- **Qué vi:** al buscar y bajar fotos, respuestas `429` y "too busy".
+- **Por qué pasaba:** es un servicio gratuito y compartido, y limita cuántas peticiones seguidas acepta.
+- **Cómo se arregló:** una petición cada 6 segundos, y 3 minutos de pausa cuando pide parar. Las fotos se guardan en el proyecto, así que la app no depende de Commons.
+- **Cómo sé que está arreglado:** se bajaron las 100 fotos, y en Chromium ninguna se carga desde fuera.
+
 ## Límites conocidos
 
 Se conocen y se dejan así a propósito.
