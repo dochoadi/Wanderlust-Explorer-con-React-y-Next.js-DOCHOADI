@@ -18,4 +18,5 @@ export interface Experience {
   price: number; // en euros
   rating: number; // de 0 a 5
   imageUrl: string;
+  imageCredit: string; // autor y licencia de la foto
 }

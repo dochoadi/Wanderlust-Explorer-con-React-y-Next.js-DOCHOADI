@@ -78,21 +78,26 @@ export function ExperienceDetail({ experience }: ExperienceDetailProps) {
       </nav>
 
       <article className="mt-2 grid gap-6 lg:grid-cols-5 lg:gap-12">
-        <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-line lg:col-span-3">
-          <Image
-            src={experience.imageUrl}
-            alt={`Foto de ${experience.title}`}
-            fill
-            preload
-            sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, 100vw"
-            className="object-cover"
-          />
-          <FavoriteButton
-            title={experience.title}
-            isFavorite={favoriteIds.includes(experience.id)}
-            onToggle={() => toggleFavorite(experience.id)}
-          />
-        </div>
+        <figure className="lg:col-span-3">
+          <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-line">
+            <Image
+              src={experience.imageUrl}
+              alt={`Foto de ${experience.title}`}
+              fill
+              preload
+              sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, 100vw"
+              className="object-cover"
+            />
+            <FavoriteButton
+              title={experience.title}
+              isFavorite={favoriteIds.includes(experience.id)}
+              onToggle={() => toggleFavorite(experience.id)}
+            />
+          </div>
+          <figcaption className="mt-2 text-sm text-muted">
+            Foto: {experience.imageCredit}
+          </figcaption>
+        </figure>
 
         <div className="lg:col-span-2 lg:self-center">
           <p className="text-muted">{experience.destination}</p>

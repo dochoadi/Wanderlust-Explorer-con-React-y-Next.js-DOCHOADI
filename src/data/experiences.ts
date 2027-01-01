@@ -11,7 +11,8 @@ export const experiences: Experience[] = [
     destination: "Dubrovnik, Croatia",
     price: 95,
     rating: 4.9,
-    imageUrl: "https://picsum.photos/seed/wanderlust-1/800/600",
+    imageUrl: "/images/experiences/1.jpg",
+    imageCredit: "madras91, CC BY 2.0",
   },
   {
     id: "2",
@@ -22,7 +23,8 @@ export const experiences: Experience[] = [
     destination: "Dubrovnik, Croatia",
     price: 42,
     rating: 4.7,
-    imageUrl: "https://picsum.photos/seed/wanderlust-2/800/600",
+    imageUrl: "/images/experiences/2.jpg",
+    imageCredit: "Zysko serhii, CC BY-SA 4.0",
   },
   {
     id: "3",
@@ -33,7 +35,8 @@ export const experiences: Experience[] = [
     destination: "Queenstown, New Zealand",
     price: 145,
     rating: 4.9,
-    imageUrl: "https://picsum.photos/seed/wanderlust-3/800/600",
+    imageUrl: "/images/experiences/3.jpg",
+    imageCredit: "Oren Rozen, CC BY-SA 3.0",
   },
   {
     id: "4",
@@ -44,7 +47,8 @@ export const experiences: Experience[] = [
     destination: "Interlaken, Switzerland",
     price: 180,
     rating: 4.8,
-    imageUrl: "https://picsum.photos/seed/wanderlust-4/800/600",
+    imageUrl: "/images/experiences/4.jpg",
+    imageCredit: "GabrielleMerk, CC BY-SA 4.0",
   },
   {
     id: "5",
@@ -55,7 +59,8 @@ export const experiences: Experience[] = [
     destination: "Skaftafell, Iceland",
     price: 110,
     rating: 4.8,
-    imageUrl: "https://picsum.photos/seed/wanderlust-5/800/600",
+    imageUrl: "/images/experiences/5.jpg",
+    imageCredit: "Praveen Kumar Bodigutla, CC BY-SA 3.0",
   },
   {
     id: "6",
@@ -66,7 +71,8 @@ export const experiences: Experience[] = [
     destination: "La Paz, Bolivia",
     price: 78,
     rating: 4.6,
-    imageUrl: "https://picsum.photos/seed/wanderlust-6/800/600",
+    imageUrl: "/images/experiences/6.jpg",
+    imageCredit: "Alex Proimos from Sydney, Australia, CC BY 2.0",
   },
   {
     id: "7",
@@ -77,7 +83,8 @@ export const experiences: Experience[] = [
     destination: "Merzouga, Morocco",
     price: 88,
     rating: 4.7,
-    imageUrl: "https://picsum.photos/seed/wanderlust-7/800/600",
+    imageUrl: "/images/experiences/7.jpg",
+    imageCredit: "Johannes K Becker, CC BY-SA 3.0",
   },
   {
     id: "8",
@@ -88,7 +95,8 @@ export const experiences: Experience[] = [
     destination: "Livingstone, Zambia",
     price: 130,
     rating: 4.8,
-    imageUrl: "https://picsum.photos/seed/wanderlust-8/800/600",
+    imageUrl: "/images/experiences/8.jpg",
+    imageCredit: "Martijn.Munneke from Netherlands, CC BY 2.0",
   },
   {
     id: "9",
@@ -99,7 +107,8 @@ export const experiences: Experience[] = [
     destination: "Monteverde, Costa Rica",
     price: 55,
     rating: 4.6,
-    imageUrl: "https://picsum.photos/seed/wanderlust-9/800/600",
+    imageUrl: "/images/experiences/9.jpg",
+    imageCredit: "Cephas, CC BY-SA 4.0",
   },
   {
     id: "10",
@@ -110,7 +119,8 @@ export const experiences: Experience[] = [
     destination: "Koh Tao, Thailand",
     price: 65,
     rating: 4.7,
-    imageUrl: "https://picsum.photos/seed/wanderlust-10/800/600",
+    imageUrl: "/images/experiences/10.jpg",
+    imageCredit: "Weldon Kennedy from London, UK, CC BY 2.0",
   },
   {
     id: "11",
@@ -121,7 +131,8 @@ export const experiences: Experience[] = [
     destination: "Tromsø, Norway",
     price: 195,
     rating: 4.9,
-    imageUrl: "https://picsum.photos/seed/wanderlust-11/800/600",
+    imageUrl: "/images/experiences/11.jpg",
+    imageCredit: "Markus Trienke, CC BY-SA 2.0",
   },
   {
     id: "12",
@@ -132,7 +143,8 @@ export const experiences: Experience[] = [
     destination: "Kuta, Indonesia",
     price: 28,
     rating: 4.4,
-    imageUrl: "https://picsum.photos/seed/wanderlust-12/800/600",
+    imageUrl: "/images/experiences/12.jpg",
+    imageCredit: "Jordy Meow, CC BY 3.0",
   },
   {
     id: "13",
@@ -143,7 +155,8 @@ export const experiences: Experience[] = [
     destination: "Alquézar, Spain",
     price: 58,
     rating: 4.7,
-    imageUrl: "https://picsum.photos/seed/wanderlust-13/800/600",
+    imageUrl: "/images/experiences/13.jpg",
+    imageCredit: "Havista, CC BY-SA 4.0",
   },
   {
     id: "14",
@@ -154,7 +167,8 @@ export const experiences: Experience[] = [
     destination: "Krabi, Thailand",
     price: 38,
     rating: 4.5,
-    imageUrl: "https://picsum.photos/seed/wanderlust-14/800/600",
+    imageUrl: "/images/experiences/14.jpg",
+    imageCredit: "kallerna, CC BY-SA 3.0",
   },
   {
     id: "15",
@@ -165,7 +179,8 @@ export const experiences: Experience[] = [
     destination: "Marrakech, Morocco",
     price: 49,
     rating: 4.2,
-    imageUrl: "https://picsum.photos/seed/wanderlust-15/800/600",
+    imageUrl: "/images/experiences/15.jpg",
+    imageCredit: "Jakub Hałun, CC BY 4.0",
   },
   {
     id: "16",
@@ -176,7 +191,8 @@ export const experiences: Experience[] = [
     destination: "Ica, Peru",
     price: 32,
     rating: 4.5,
-    imageUrl: "https://picsum.photos/seed/wanderlust-16/800/600",
+    imageUrl: "/images/experiences/16.jpg",
+    imageCredit: "Sandboardworld, CC BY-SA 3.0",
   },
   {
     id: "17",
@@ -187,7 +203,8 @@ export const experiences: Experience[] = [
     destination: "Split, Croatia",
     price: 70,
     rating: 4.6,
-    imageUrl: "https://picsum.photos/seed/wanderlust-17/800/600",
+    imageUrl: "/images/experiences/17.jpg",
+    imageCredit: "Fallaner, CC BY-SA 4.0",
   },
   {
     id: "18",
@@ -198,7 +215,8 @@ export const experiences: Experience[] = [
     destination: "Kintamani, Indonesia",
     price: 40,
     rating: 4.3,
-    imageUrl: "https://picsum.photos/seed/wanderlust-18/800/600",
+    imageUrl: "/images/experiences/18.jpg",
+    imageCredit: "Aaron Rentfrew, CC BY-SA 4.0",
   },
   {
     id: "19",
@@ -209,7 +227,8 @@ export const experiences: Experience[] = [
     destination: "Cortina d'Ampezzo, Italy",
     price: 120,
     rating: 4.8,
-    imageUrl: "https://picsum.photos/seed/wanderlust-19/800/600",
+    imageUrl: "/images/experiences/19.jpg",
+    imageCredit: "Evelyne Chassagneux-Bonini, CC BY-SA 4.0",
   },
   {
     id: "20",
@@ -220,7 +239,8 @@ export const experiences: Experience[] = [
     destination: "Swakopmund, Namibia",
     price: 210,
     rating: 4.9,
-    imageUrl: "https://picsum.photos/seed/wanderlust-20/800/600",
+    imageUrl: "/images/experiences/20.jpg",
+    imageCredit: "Jolanta Dyr, CC BY-SA 3.0",
   },
 
   // Culture
@@ -233,7 +253,8 @@ export const experiences: Experience[] = [
     destination: "Kyoto, Japan",
     price: 45,
     rating: 4.9,
-    imageUrl: "https://picsum.photos/seed/wanderlust-21/800/600",
+    imageUrl: "/images/experiences/21.jpg",
+    imageCredit: "Ujigis, CC BY-SA 4.0",
   },
   {
     id: "22",
@@ -244,7 +265,8 @@ export const experiences: Experience[] = [
     destination: "Rome, Italy",
     price: 69,
     rating: 4.8,
-    imageUrl: "https://picsum.photos/seed/wanderlust-22/800/600",
+    imageUrl: "/images/experiences/22.jpg",
+    imageCredit: "Jean-Pol GRANDMONT, CC BY-SA 3.0",
   },
   {
     id: "23",
@@ -256,6 +278,7 @@ export const experiences: Experience[] = [
     price: 35,
     rating: 4.7,
     imageUrl: "https://picsum.photos/seed/wanderlust-23/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "24",
@@ -266,7 +289,8 @@ export const experiences: Experience[] = [
     destination: "Siem Reap, Cambodia",
     price: 52,
     rating: 4.8,
-    imageUrl: "https://picsum.photos/seed/wanderlust-24/800/600",
+    imageUrl: "/images/experiences/24.jpg",
+    imageCredit: "Yippie~commonswiki, CC BY-SA 2.5",
   },
   {
     id: "25",
@@ -277,7 +301,8 @@ export const experiences: Experience[] = [
     destination: "Cairo, Egypt",
     price: 60,
     rating: 4.6,
-    imageUrl: "https://picsum.photos/seed/wanderlust-25/800/600",
+    imageUrl: "/images/experiences/25.jpg",
+    imageCredit: "Ricardo Liberato, CC BY-SA 2.0",
   },
   {
     id: "26",
@@ -288,7 +313,8 @@ export const experiences: Experience[] = [
     destination: "Porto, Portugal",
     price: 38,
     rating: 4.8,
-    imageUrl: "https://picsum.photos/seed/wanderlust-26/800/600",
+    imageUrl: "/images/experiences/26.jpg",
+    imageCredit: "Alain Rouiller, CC BY-SA 2.0",
   },
   {
     id: "27",
@@ -299,7 +325,8 @@ export const experiences: Experience[] = [
     destination: "Seville, Spain",
     price: 30,
     rating: 4.7,
-    imageUrl: "https://picsum.photos/seed/wanderlust-27/800/600",
+    imageUrl: "/images/experiences/27.jpg",
+    imageCredit: "Leszek Kozlowski, CC BY 2.0",
   },
   {
     id: "28",
@@ -310,7 +337,8 @@ export const experiences: Experience[] = [
     destination: "Medellín, Colombia",
     price: 18,
     rating: 4.8,
-    imageUrl: "https://picsum.photos/seed/wanderlust-28/800/600",
+    imageUrl: "/images/experiences/28.jpg",
+    imageCredit: "Bernard Gagnon, CC BY-SA 4.0",
   },
   {
     id: "29",
@@ -321,7 +349,8 @@ export const experiences: Experience[] = [
     destination: "Buenos Aires, Argentina",
     price: 33,
     rating: 4.6,
-    imageUrl: "https://picsum.photos/seed/wanderlust-29/800/600",
+    imageUrl: "/images/experiences/29.jpg",
+    imageCredit: "Jorge Láscar from Australia, CC BY 2.0",
   },
   {
     id: "30",
@@ -332,7 +361,8 @@ export const experiences: Experience[] = [
     destination: "Athens, Greece",
     price: 57,
     rating: 4.7,
-    imageUrl: "https://picsum.photos/seed/wanderlust-30/800/600",
+    imageUrl: "/images/experiences/30.jpg",
+    imageCredit: "Giles Laurent, CC BY-SA 4.0",
   },
   {
     id: "31",
@@ -343,7 +373,8 @@ export const experiences: Experience[] = [
     destination: "Istanbul, Turkey",
     price: 44,
     rating: 4.6,
-    imageUrl: "https://picsum.photos/seed/wanderlust-31/800/600",
+    imageUrl: "/images/experiences/31.jpg",
+    imageCredit: "Jaba1977, CC BY-SA 4.0",
   },
   {
     id: "32",
@@ -354,7 +385,8 @@ export const experiences: Experience[] = [
     destination: "Paris, France",
     price: 62,
     rating: 4.8,
-    imageUrl: "https://picsum.photos/seed/wanderlust-32/800/600",
+    imageUrl: "/images/experiences/32.jpg",
+    imageCredit: "Eric Pouhier, CC BY-SA 4.0",
   },
   {
     id: "33",
@@ -366,6 +398,7 @@ export const experiences: Experience[] = [
     price: 15,
     rating: 4.2,
     imageUrl: "https://picsum.photos/seed/wanderlust-33/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "34",
@@ -377,6 +410,7 @@ export const experiences: Experience[] = [
     price: 48,
     rating: 4.8,
     imageUrl: "https://picsum.photos/seed/wanderlust-34/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "35",
@@ -388,6 +422,7 @@ export const experiences: Experience[] = [
     price: 27,
     rating: 4.9,
     imageUrl: "https://picsum.photos/seed/wanderlust-35/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "36",
@@ -399,6 +434,7 @@ export const experiences: Experience[] = [
     price: 20,
     rating: 4.5,
     imageUrl: "https://picsum.photos/seed/wanderlust-36/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "37",
@@ -410,6 +446,7 @@ export const experiences: Experience[] = [
     price: 41,
     rating: 4.6,
     imageUrl: "https://picsum.photos/seed/wanderlust-37/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "38",
@@ -421,6 +458,7 @@ export const experiences: Experience[] = [
     price: 36,
     rating: 4.7,
     imageUrl: "https://picsum.photos/seed/wanderlust-38/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "39",
@@ -432,6 +470,7 @@ export const experiences: Experience[] = [
     price: 34,
     rating: 4.5,
     imageUrl: "https://picsum.photos/seed/wanderlust-39/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "40",
@@ -443,6 +482,7 @@ export const experiences: Experience[] = [
     price: 75,
     rating: 4.9,
     imageUrl: "https://picsum.photos/seed/wanderlust-40/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
 
   // Food
@@ -455,7 +495,8 @@ export const experiences: Experience[] = [
     destination: "Bologna, Italy",
     price: 72,
     rating: 4.9,
-    imageUrl: "https://picsum.photos/seed/wanderlust-41/800/600",
+    imageUrl: "/images/experiences/41.jpg",
+    imageCredit: "Nnaluci, CC BY-SA 3.0",
   },
   {
     id: "42",
@@ -467,6 +508,7 @@ export const experiences: Experience[] = [
     price: 55,
     rating: 4.7,
     imageUrl: "https://picsum.photos/seed/wanderlust-42/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "43",
@@ -478,6 +520,7 @@ export const experiences: Experience[] = [
     price: 98,
     rating: 4.9,
     imageUrl: "https://picsum.photos/seed/wanderlust-43/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "44",
@@ -489,6 +532,7 @@ export const experiences: Experience[] = [
     price: 39,
     rating: 4.8,
     imageUrl: "https://picsum.photos/seed/wanderlust-44/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "45",
@@ -500,6 +544,7 @@ export const experiences: Experience[] = [
     price: 31,
     rating: 4.8,
     imageUrl: "https://picsum.photos/seed/wanderlust-45/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "46",
@@ -511,6 +556,7 @@ export const experiences: Experience[] = [
     price: 85,
     rating: 4.7,
     imageUrl: "https://picsum.photos/seed/wanderlust-46/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "47",
@@ -522,6 +568,7 @@ export const experiences: Experience[] = [
     price: 66,
     rating: 4.6,
     imageUrl: "https://picsum.photos/seed/wanderlust-47/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "48",
@@ -532,7 +579,8 @@ export const experiences: Experience[] = [
     destination: "Brussels, Belgium",
     price: 43,
     rating: 4.5,
-    imageUrl: "https://picsum.photos/seed/wanderlust-48/800/600",
+    imageUrl: "/images/experiences/48.jpg",
+    imageCredit: "Balise42, CC BY-SA 4.0",
   },
   {
     id: "49",
@@ -544,6 +592,7 @@ export const experiences: Experience[] = [
     price: 26,
     rating: 4.6,
     imageUrl: "https://picsum.photos/seed/wanderlust-49/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "50",
@@ -555,6 +604,7 @@ export const experiences: Experience[] = [
     price: 34,
     rating: 4.8,
     imageUrl: "https://picsum.photos/seed/wanderlust-50/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "51",
@@ -566,6 +616,7 @@ export const experiences: Experience[] = [
     price: 47,
     rating: 4.8,
     imageUrl: "https://picsum.photos/seed/wanderlust-51/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "52",
@@ -577,6 +628,7 @@ export const experiences: Experience[] = [
     price: 37,
     rating: 4.7,
     imageUrl: "https://picsum.photos/seed/wanderlust-52/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "53",
@@ -588,6 +640,7 @@ export const experiences: Experience[] = [
     price: 40,
     rating: 4.7,
     imageUrl: "https://picsum.photos/seed/wanderlust-53/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "54",
@@ -599,6 +652,7 @@ export const experiences: Experience[] = [
     price: 50,
     rating: 4.4,
     imageUrl: "https://picsum.photos/seed/wanderlust-54/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "55",
@@ -610,6 +664,7 @@ export const experiences: Experience[] = [
     price: 29,
     rating: 4.3,
     imageUrl: "https://picsum.photos/seed/wanderlust-55/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "56",
@@ -621,6 +676,7 @@ export const experiences: Experience[] = [
     price: 46,
     rating: 4.5,
     imageUrl: "https://picsum.photos/seed/wanderlust-56/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "57",
@@ -632,6 +688,7 @@ export const experiences: Experience[] = [
     price: 53,
     rating: 4.6,
     imageUrl: "https://picsum.photos/seed/wanderlust-57/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "58",
@@ -643,6 +700,7 @@ export const experiences: Experience[] = [
     price: 22,
     rating: 4.9,
     imageUrl: "https://picsum.photos/seed/wanderlust-58/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "59",
@@ -654,6 +712,7 @@ export const experiences: Experience[] = [
     price: 64,
     rating: 4.8,
     imageUrl: "https://picsum.photos/seed/wanderlust-59/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "60",
@@ -665,6 +724,7 @@ export const experiences: Experience[] = [
     price: 82,
     rating: 4.1,
     imageUrl: "https://picsum.photos/seed/wanderlust-60/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
 
   // Wellness
@@ -678,6 +738,7 @@ export const experiences: Experience[] = [
     price: 24,
     rating: 4.8,
     imageUrl: "https://picsum.photos/seed/wanderlust-61/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "62",
@@ -688,7 +749,8 @@ export const experiences: Experience[] = [
     destination: "Grindavík, Iceland",
     price: 90,
     rating: 4.5,
-    imageUrl: "https://picsum.photos/seed/wanderlust-62/800/600",
+    imageUrl: "/images/experiences/62.jpg",
+    imageCredit: "Tiffany Bailey from New Orleans, USA, CC BY 2.0",
   },
   {
     id: "63",
@@ -700,6 +762,7 @@ export const experiences: Experience[] = [
     price: 48,
     rating: 4.6,
     imageUrl: "https://picsum.photos/seed/wanderlust-63/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "64",
@@ -710,7 +773,8 @@ export const experiences: Experience[] = [
     destination: "Budapest, Hungary",
     price: 36,
     rating: 4.4,
-    imageUrl: "https://picsum.photos/seed/wanderlust-64/800/600",
+    imageUrl: "/images/experiences/64.jpg",
+    imageCredit: "Zairon, CC BY-SA 3.0",
   },
   {
     id: "65",
@@ -722,6 +786,7 @@ export const experiences: Experience[] = [
     price: 58,
     rating: 4.7,
     imageUrl: "https://picsum.photos/seed/wanderlust-65/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "66",
@@ -733,6 +798,7 @@ export const experiences: Experience[] = [
     price: 20,
     rating: 4.6,
     imageUrl: "https://picsum.photos/seed/wanderlust-66/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "67",
@@ -744,6 +810,7 @@ export const experiences: Experience[] = [
     price: 32,
     rating: 4.7,
     imageUrl: "https://picsum.photos/seed/wanderlust-67/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "68",
@@ -755,6 +822,7 @@ export const experiences: Experience[] = [
     price: 30,
     rating: 4.5,
     imageUrl: "https://picsum.photos/seed/wanderlust-68/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "69",
@@ -766,6 +834,7 @@ export const experiences: Experience[] = [
     price: 54,
     rating: 4.6,
     imageUrl: "https://picsum.photos/seed/wanderlust-69/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "70",
@@ -777,6 +846,7 @@ export const experiences: Experience[] = [
     price: 17,
     rating: 4.2,
     imageUrl: "https://picsum.photos/seed/wanderlust-70/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "71",
@@ -788,6 +858,7 @@ export const experiences: Experience[] = [
     price: 44,
     rating: 4.4,
     imageUrl: "https://picsum.photos/seed/wanderlust-71/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "72",
@@ -799,6 +870,7 @@ export const experiences: Experience[] = [
     price: 40,
     rating: 4.8,
     imageUrl: "https://picsum.photos/seed/wanderlust-72/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "73",
@@ -810,6 +882,7 @@ export const experiences: Experience[] = [
     price: 220,
     rating: 4.9,
     imageUrl: "https://picsum.photos/seed/wanderlust-73/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "74",
@@ -821,6 +894,7 @@ export const experiences: Experience[] = [
     price: 76,
     rating: 4.5,
     imageUrl: "https://picsum.photos/seed/wanderlust-74/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "75",
@@ -832,6 +906,7 @@ export const experiences: Experience[] = [
     price: 42,
     rating: 4.3,
     imageUrl: "https://picsum.photos/seed/wanderlust-75/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "76",
@@ -843,6 +918,7 @@ export const experiences: Experience[] = [
     price: 25,
     rating: 4.1,
     imageUrl: "https://picsum.photos/seed/wanderlust-76/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "77",
@@ -854,6 +930,7 @@ export const experiences: Experience[] = [
     price: 52,
     rating: 4.7,
     imageUrl: "https://picsum.photos/seed/wanderlust-77/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "78",
@@ -865,6 +942,7 @@ export const experiences: Experience[] = [
     price: 16,
     rating: 4.0,
     imageUrl: "https://picsum.photos/seed/wanderlust-78/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "79",
@@ -876,6 +954,7 @@ export const experiences: Experience[] = [
     price: 135,
     rating: 4.6,
     imageUrl: "https://picsum.photos/seed/wanderlust-79/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "80",
@@ -887,6 +966,7 @@ export const experiences: Experience[] = [
     price: 12,
     rating: 3.9,
     imageUrl: "https://picsum.photos/seed/wanderlust-80/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
 
   // Nature
@@ -899,7 +979,8 @@ export const experiences: Experience[] = [
     destination: "Serengeti, Tanzania",
     price: 240,
     rating: 5,
-    imageUrl: "https://picsum.photos/seed/wanderlust-81/800/600",
+    imageUrl: "/images/experiences/81.jpg",
+    imageCredit: "Giles Laurent, CC BY-SA 4.0",
   },
   {
     id: "82",
@@ -911,6 +992,7 @@ export const experiences: Experience[] = [
     price: 115,
     rating: 4.6,
     imageUrl: "https://picsum.photos/seed/wanderlust-82/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "83",
@@ -922,6 +1004,7 @@ export const experiences: Experience[] = [
     price: 86,
     rating: 4.8,
     imageUrl: "https://picsum.photos/seed/wanderlust-83/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "84",
@@ -933,6 +1016,7 @@ export const experiences: Experience[] = [
     price: 59,
     rating: 4.8,
     imageUrl: "https://picsum.photos/seed/wanderlust-84/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "85",
@@ -944,6 +1028,7 @@ export const experiences: Experience[] = [
     price: 155,
     rating: 4.7,
     imageUrl: "https://picsum.photos/seed/wanderlust-85/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "86",
@@ -955,6 +1040,7 @@ export const experiences: Experience[] = [
     price: 92,
     rating: 4.6,
     imageUrl: "https://picsum.photos/seed/wanderlust-86/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "87",
@@ -966,6 +1052,7 @@ export const experiences: Experience[] = [
     price: 105,
     rating: 4.9,
     imageUrl: "https://picsum.photos/seed/wanderlust-87/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "88",
@@ -977,6 +1064,7 @@ export const experiences: Experience[] = [
     price: 35,
     rating: 4.7,
     imageUrl: "https://picsum.photos/seed/wanderlust-88/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "89",
@@ -988,6 +1076,7 @@ export const experiences: Experience[] = [
     price: 99,
     rating: 4.8,
     imageUrl: "https://picsum.photos/seed/wanderlust-89/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "90",
@@ -999,6 +1088,7 @@ export const experiences: Experience[] = [
     price: 45,
     rating: 4.9,
     imageUrl: "https://picsum.photos/seed/wanderlust-90/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "91",
@@ -1010,6 +1100,7 @@ export const experiences: Experience[] = [
     price: 68,
     rating: 4.6,
     imageUrl: "https://picsum.photos/seed/wanderlust-91/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "92",
@@ -1021,6 +1112,7 @@ export const experiences: Experience[] = [
     price: 690,
     rating: 5,
     imageUrl: "https://picsum.photos/seed/wanderlust-92/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "93",
@@ -1032,6 +1124,7 @@ export const experiences: Experience[] = [
     price: 28,
     rating: 4.5,
     imageUrl: "https://picsum.photos/seed/wanderlust-93/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "94",
@@ -1043,6 +1136,7 @@ export const experiences: Experience[] = [
     price: 118,
     rating: 4.8,
     imageUrl: "https://picsum.photos/seed/wanderlust-94/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "95",
@@ -1054,6 +1148,7 @@ export const experiences: Experience[] = [
     price: 175,
     rating: 4.9,
     imageUrl: "https://picsum.photos/seed/wanderlust-95/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "96",
@@ -1064,7 +1159,8 @@ export const experiences: Experience[] = [
     destination: "Göreme, Turkey",
     price: 185,
     rating: 4.8,
-    imageUrl: "https://picsum.photos/seed/wanderlust-96/800/600",
+    imageUrl: "/images/experiences/96.jpg",
+    imageCredit: "Rumeysaraz, CC BY-SA 4.0",
   },
   {
     id: "97",
@@ -1076,6 +1172,7 @@ export const experiences: Experience[] = [
     price: 73,
     rating: 4.4,
     imageUrl: "https://picsum.photos/seed/wanderlust-97/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "98",
@@ -1087,6 +1184,7 @@ export const experiences: Experience[] = [
     price: 33,
     rating: 4.7,
     imageUrl: "https://picsum.photos/seed/wanderlust-98/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "99",
@@ -1098,6 +1196,7 @@ export const experiences: Experience[] = [
     price: 19,
     rating: 4.3,
     imageUrl: "https://picsum.photos/seed/wanderlust-99/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
   {
     id: "100",
@@ -1109,5 +1208,6 @@ export const experiences: Experience[] = [
     price: 62,
     rating: 3.8,
     imageUrl: "https://picsum.photos/seed/wanderlust-100/800/600",
+    imageCredit: "Imagen de ejemplo (Picsum)",
   },
 ];
