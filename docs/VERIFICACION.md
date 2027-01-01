@@ -11,6 +11,18 @@ Revisión hecha fuera del Codespace: se descarga el commit de GitHub en una copi
 | 5 · Resto de páginas | `3918335` | ✅ y tipos ✅ | ✅ | ✅ |
 | 6 · Diseño y accesibilidad | `abcd5e8` | ✅ y tipos ✅ | ✅ | ✅ |
 | 7 · Auditoría | `ad6e365` | ✅ y tipos ✅ | ✅ | ✅ |
+| 8 · Resumen | `d6650ee`, `e8c0ee0` | Sin cambios de código | No aplica | ✅ |
+
+## Fase 8 · Resumen
+
+| Prueba | Resultado |
+| --- | --- |
+| Lo que cuenta `RESUMEN.md` coincide con el código | ✅ Leído entero y contrastado con `src/` |
+| Archivos enlazados | ✅ Existen los 16 |
+| 10 preguntas, cada una con su respuesta y su archivo | ✅ |
+| `/experiences/999` responde 200 y lleva la marca `noindex` | ✅ |
+
+Después de la revisión, las 10 respuestas se reescribieron en lenguaje coloquial (`e8c0ee0`).
 
 ## Fase 7 · Auditoría
 
