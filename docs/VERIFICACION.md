@@ -26,7 +26,7 @@ Comprobado en la página del repositorio en GitHub, no solo en el archivo.
 | GIF | ✅ 12 segundos: buscar "vela", marcar un corazón y abrir Favoritos |
 | Los 3 ejemplos de "Pruébalo" | ✅ 2, 2 y 0 resultados, como dice el texto |
 | `## Design References` | ✅ Título exacto y tres webs |
-| Diagramas | Se dibujaban enteros, pero los botones de zoom de GitHub tapaban la última caja. Se pusieron en vertical |
+| Diagramas | ✅ Los 2 se leen enteros. Los botones de zoom de GitHub tapaban la última caja, y se arregló poniéndolos en vertical |
 
 ![Portada del README en GitHub](verificacion/fase10-readme.jpg)
 
