@@ -4,7 +4,7 @@ Las fotos vienen de [Wikimedia Commons](https://commons.wikimedia.org/). Son gra
 
 Se usa la versión de 960 píxeles de ancho que prepara Commons, sin retocarla. La app recorta los bordes para encajarla en la tarjeta.
 
-Fotos reales: 37 de 100.
+Fotos reales: 61 de 100.
 
 | Experiencia | Foto | Autor | Licencia | Enlace |
 | --- | --- | --- | --- | --- |
@@ -23,13 +23,14 @@ Fotos reales: 37 de 100.
 | 13 · Barranquismo en la Sierra de Guara | Rio Vero | Havista | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Rio_Vero.jpg>) |
 | 14 · Escalada para principiantes en Railay | Rock climber Phra Nang 3 | kallerna | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Rock_climber_Phra_Nang_3.jpg>) |
 | 15 · Ruta en quad por el desierto de Agafay | Agafay Desert, Morocco, 20250125 1751 7274 | Jakub Hałun | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Agafay_Desert,_Morocco,_20250125_1751_7274.jpg>) |
-| 16 · Sandboard y buggy en las dunas de Huacachina | Sandboarder | Sandboardworld | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Sandboarder.jpg>) |
+| 16 · Sandboard y buggy en las dunas de Huacachina | Oasis de Huacachina, Ica, Perú, 2015-07-29, DD 18 | Diego Delso | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Oasis_de_Huacachina,_Ica,_Per%C3%BA,_2015-07-29,_DD_18.JPG>) |
 | 17 · Curso de iniciación a la vela en la bahía | La Cattiva 2017 P04 | Fallaner | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:La_Cattiva_2017_P04.jpg>) |
 | 18 · Ascenso nocturno al volcán Batur | Sunrise from Mount Batur | Aaron Rentfrew | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Sunrise_from_Mount_Batur.jpg>) |
 | 19 · Vía ferrata panorámica en los Dolomitas | Pont en bois via ferrata Ivano Dibona | Evelyne Chassagneux-Bonini | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Pont_en_bois_via_ferrata_Ivano_Dibona.jpg>) |
 | 20 · Salto en paracaídas sobre la costa | 05 - Skydiving in Chrcynno - 03 | Jolanta Dyr | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:05_-_Skydiving_in_Chrcynno_-_03.jpg>) |
 | 21 · Ceremonia del té en una casa tradicional | 有斐斎弘道館 20 | Ujigis | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:%E6%9C%89%E6%96%90%E6%96%8E%E5%BC%98%E9%81%93%E9%A4%A8_20.JPG>) |
 | 22 · Coliseo y Foro Romano con arqueóloga | 0 Colosseum - Rome 111001 (4) | Jean-Pol GRANDMONT | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:0_Colosseum_-_Rome_111001_(4).JPG>) |
+| 23 · Noche de fado en una taberna de Alfama | Guitarra Portuguesa (7183946676) | Tiago J. G. Fernandes from Portimão, Portugal | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Guitarra_Portuguesa_(7183946676).jpg>) |
 | 24 · Amanecer en los templos de Angkor | Angkor Wat at sunrise | Yippie~commonswiki | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Angkor_Wat_at_sunrise.JPG>) |
 | 25 · Pirámides de Guiza con egiptólogo | All Gizah Pyramids | Ricardo Liberato | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg>) |
 | 26 · Taller de azulejos pintados a mano | Porto - façades avec faïences 21 (32957924043) | Alain Rouiller | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Porto_-_fa%C3%A7ades_avec_fa%C3%AFences_21_(32957924043).jpg>) |
@@ -39,8 +40,31 @@ Fotos reales: 37 de 100.
 | 30 · Secretos de la Acrópolis a primera hora | 1010 Parthenon of the Acropolis of Athens Photo by Giles Laurent | Giles Laurent | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:1010_Parthenon_of_the_Acropolis_of_Athens_Photo_by_Giles_Laurent.jpg>) |
 | 31 · Santa Sofía y la ciudad bizantina | Hagia Sophia by Jaba1977 02 | Jaba1977 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Hagia_Sophia_by_Jaba1977_02.jpg>) |
 | 32 · Impresionistas en el Museo de Orsay | EPO 0980 wiki | Eric Pouhier | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:EPO_0980_wiki.jpg>) |
+| 33 · Teatro de marionetas sobre el agua | Hanoi Water Puppets - Harvest Festival (3695188604) | Greg Willis from Denver, CO, usa | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Hanoi_Water_Puppets_-_Harvest_Festival_(3695188604).jpg>) |
+| 34 · Taj Mahal con las primeras luces | Taj Mahal, Agra, India edit2 | Yann; edited by King of Hearts | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit2.jpg>) |
+| 35 · Taller de telar con tejedoras quechuas | Ovillos de lana de alpaca en Chinchero, Cusco. (11357866594) | milan gonzalez from Lima, Peru | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Ovillos_de_lana_de_alpaca_en_Chinchero,_Cusco._(11357866594).jpg>) |
+| 36 · Praga medieval y sus leyendas | Charles Bridge (157830663) | Ulrich Peters | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Charles_Bridge_(157830663).jpeg>) |
+| 37 · Casa Azul y Coyoacán con los ojos de Frida | Patio Rojo, Casa Azul | Leonardo Daniel Pérez Bautista / Museo Frida Kahlo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Patio_Rojo,_Casa_Azul.jpg>) |
+| 38 · Caligrafía coreana en una casa hanok | Korean calligraphy-Hangul-01 | Samuraijohnny | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Korean_calligraphy-Hangul-01.jpg>) |
+| 39 · Historias del castillo y la Ciudad Vieja | Edinburgh castle (42114742171) | Gary Campbell-Hall from Edinburgh, UK | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Edinburgh_castle_(42114742171).jpg>) |
+| 40 · Tumbas y templos de la ciudad rosa | Al Khazneh (The Treasury) (12302239423) | Jorge Láscar from Australia | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Al_Khazneh_(The_Treasury)_(12302239423).jpg>) |
 | 41 · Pasta fresca en la cocina de una nonna | Hand-cutting-pasta | Nnaluci | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Hand-cutting-pasta.jpg>) |
+| 42 · Ruta de tapas por La Latina | Tapas 45 (7008013933) | michael clarke stuff | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Tapas_45_(7008013933).jpg>) |
+| 43 · Sushi con un maestro junto al mercado | Sushi Nigiri01 | Alessandro Scotti | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Sushi_Nigiri01.JPG>) |
+| 44 · Tacos callejeros después del anochecer | Tacos de suadero en Tacos Charly | ProtoplasmaKid | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Tacos_de_suadero_en_Tacos_Charly.jpg>) |
+| 45 · Cocina tailandesa con visita al mercado | NYE, Chiang Mai markets (11900177053) | Andrea Schaffer from Sydney, Australia | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:NYE,_Chiang_Mai_markets_(11900177053).jpg>) |
+| 46 · Cata de vinos entre viñedos de Mendoza | Vineyard in Mendoza, Argentina | David | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Vineyard_in_Mendoza,_Argentina.jpg>) |
+| 47 · Quesos y vinos en una cava parisina | Cheese, cheese, and cheese! (3709467712) | pelican from Tokyo, Japan | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Cheese,_cheese,_and_cheese!_(3709467712).jpg>) |
 | 48 · Del grano de cacao a la tableta | Chocolate moulds | Balise42 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Chocolate_moulds.jpg>) |
+| 49 · Desayuno turco frente al Bósforo | Turkish Breakfast Spread | Glassmug29 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Turkish_Breakfast_Spread.jpg>) |
+| 50 · Street food en moto por Hanoi | Bún chả Hàng Mành | Larry | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:B%C3%BAn_ch%E1%BA%A3_H%C3%A0ng_M%C3%A0nh.jpg>) |
+| 51 · Taller de ceviche y pisco sour | Ceviche del Perú | Manuel González Olaechea | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Ceviche_del_Per%C3%BA.jpg>) |
+| 52 · Tajín y pan en un horno de barrio | Marrakech 024 | Arnaud 25 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Marrakech_024.JPG>) |
+| 53 · Pasteles de nata recién horneados | Lisbon, Portugal (52960837321) | thirdsphoto | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Lisbon,_Portugal_(52960837321).jpg>) |
+| 54 · Whisky escocés para curiosos | A glass of whiskey? (3264021608) | Petyo Ivanov from Sofia, Bulgaria | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:A_glass_of_whiskey%3F_(3264021608).jpg>) |
+| 55 · Especias y curris en Old Delhi | Indian yellow and orange spices | Jaime Escribá | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Indian_yellow_and_orange_spices.jpg>) |
+| 56 · Cena de meze en una terraza griega | Clean Monday Festive Table | Christin568 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Clean_Monday_Festive_Table.jpg>) |
+| 57 · Barbacoa coreana y mercado nocturno | Gfp-korean-bbq | Yinan Chen | dominio público | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Gfp-korean-bbq.jpg>) |
 | 62 · Baño termal en aguas geotermales | Blue Lagoon (13980112093) (2) | Tiffany Bailey from New Orleans, USA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Blue_Lagoon_(13980112093)_(2).jpg>) |
 | 64 · Tarde de baños en un palacio termal | Budapest Széchenyi-Bad Außenbecken 11 | Zairon | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:Budapest_Sz%C3%A9chenyi-Bad_Au%C3%9Fenbecken_11.JPG>) |
 | 81 · Safari al amanecer en el Serengeti | 042 Masai giraffe in the Serengeti National Park Photo by Giles Laurent | Giles Laurent | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Ver en Commons](<https://commons.wikimedia.org/wiki/File:042_Masai_giraffe_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg>) |
@@ -50,30 +74,6 @@ Fotos reales: 37 de 100.
 
 Usan una imagen de ejemplo de Picsum, que no corresponde al lugar:
 
-- 23 · Noche de fado en una taberna de Alfama
-- 33 · Teatro de marionetas sobre el agua
-- 34 · Taj Mahal con las primeras luces
-- 35 · Taller de telar con tejedoras quechuas
-- 36 · Praga medieval y sus leyendas
-- 37 · Casa Azul y Coyoacán con los ojos de Frida
-- 38 · Caligrafía coreana en una casa hanok
-- 39 · Historias del castillo y la Ciudad Vieja
-- 40 · Tumbas y templos de la ciudad rosa
-- 42 · Ruta de tapas por La Latina
-- 43 · Sushi con un maestro junto al mercado
-- 44 · Tacos callejeros después del anochecer
-- 45 · Cocina tailandesa con visita al mercado
-- 46 · Cata de vinos entre viñedos de Mendoza
-- 47 · Quesos y vinos en una cava parisina
-- 49 · Desayuno turco frente al Bósforo
-- 50 · Street food en moto por Hanoi
-- 51 · Taller de ceviche y pisco sour
-- 52 · Tajín y pan en un horno de barrio
-- 53 · Pasteles de nata recién horneados
-- 54 · Whisky escocés para curiosos
-- 55 · Especias y curris en Old Delhi
-- 56 · Cena de meze en una terraza griega
-- 57 · Barbacoa coreana y mercado nocturno
 - 58 · Café de finca, de la planta a la taza
 - 59 · Ostras y vino blanco en la península de Pelješac
 - 60 · Brunch de mercado con chef local
